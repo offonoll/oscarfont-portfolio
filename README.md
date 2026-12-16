@@ -29,12 +29,12 @@ Then open http://localhost:4173.
 
 ## Contact form
 
-The form posts to [Web3Forms](https://web3forms.com) (free, no backend). To switch it on:
+The form sends through [Web3Forms](https://web3forms.com) (free plan). `contact/index.html` posts to
+`https://api.web3forms.com/submit` with the form's access key in a hidden `access_key` field. The key is
+public by design and only lets people send messages to the account's inbox; the email address itself is
+never in the page. Manage the form (or rotate the key) in the Web3Forms dashboard.
 
-1. Create a free access key at web3forms.com using the email address that should receive messages.
-2. In `contact/index.html`, replace `YOUR_WEB3FORMS_ACCESS_KEY` with that key.
-
-Until the key is set, the form shows a "not connected yet" message instead of sending.
+A hidden `botcheck` field silently drops most bot submissions.
 
 ## Hosting on GitHub Pages (free)
 

@@ -84,6 +84,8 @@
     }
     var data = {};
     new FormData(form).forEach(function (value, name) { data[name] = value; });
+    // Honeypot: real visitors never see this field, so a value means a bot.
+    if (data.botcheck) { form.reset(); say('Message sent. I’ll get back to you soon.', 'success'); return; }
 
     button.disabled = true;
     button.textContent = 'Sending…';
@@ -94,7 +96,7 @@
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(data)
     })
-      .then(function (res) { return res.json().then(function (json) { return { ok: res.ok && json.success !== false, json: json }; }); })
+      .then(function (res) { return res.json().then(function (json) { return { ok: res.ok && String(json.success) !== 'false', json: json }; }); })
       .then(function (result) {
         if (!result.ok) throw new Error((result.json && result.json.message) || 'Request failed');
         form.reset();
