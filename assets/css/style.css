@@ -168,6 +168,12 @@ strong { font-weight: 700; }
 .nav__links { display: flex; align-items: center; }
 .nav__links a { padding: 6px 12px; font-size: 20px; line-height: 1.3; }
 .nav__links a:hover { opacity: 0.6; }
+/* Active page: underline the current nav item (the brand on the home page) */
+.nav__brand[aria-current="page"], .nav__links a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
 .nav__toggle { display: none; width: 24px; height: 24px; }
 .nav__toggle svg { width: 24px; height: 24px; fill: var(--ink); display: block; }
 .nav__toggle .icon-close { display: none; }
