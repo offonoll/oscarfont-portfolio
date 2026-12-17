@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oscar Font — Product Designer</title>
+  <meta name="description" content="This page does not exist. Return to the portfolio of Oscar Font, product designer.">
+  <meta property="og:title" content="Page not found — Oscar Font">
+  <meta property="og:description" content="This page does not exist. Return to the portfolio of Oscar Font, product designer.">
+  <meta property="og:image" content="/assets/img/og-image.png">
+  <meta name="theme-color" content="#FAF8F3">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Marks the page as script-enabled before first paint (reveals are opt-in), flags the
+       first visit of the session for the intro wipe, applies a saved light/dark choice, and restores everything if main.js never runs. -->
+  <script>
+    (function (h) {
+      h.classList.add('js');
+      try {
+        var t = localStorage.getItem('edl-theme');
+        if (t === 'dark' || t === 'light') h.setAttribute('data-theme', t);
+      } catch (e) {}
+      try {
+        if (!sessionStorage.getItem('edl-seen')) { h.classList.add('first-load'); sessionStorage.setItem('edl-seen', '1'); }
+      } catch (e) {}
+      addEventListener('pagereveal', function (e) { if (e.viewTransition) h.classList.add('vt'); });
+      setTimeout(function () { if (!window.__editorialReady) h.classList.remove('js'); }, 4000);
+    })(document.documentElement);
+  </script>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wipe" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <div class="folio wrap label">
+      <span>Oscar Font — Portfolio</span>
+      <span class="folio__mid">Product Design · Ed. 2026</span>
+      <span>Austin, TX <span data-clock></span></span>
+    </div>
+    <div class="mast wrap">
+      <a class="mast__brand" href="/" aria-label="Oscar Font — home">Oscar Font</a>
+      <button class="mast__toggle" type="button" aria-expanded="false" aria-controls="menu"><span data-open>Menu</span><span data-close>Close</span></button>
+      <nav class="mast__nav" id="menu" aria-label="Primary">
+        <ul>
+          <li><a href="/"><span class="mast__n" aria-hidden="true">01</span>Index</a></li>
+          <li><a href="/#work"><span class="mast__n" aria-hidden="true">02</span>Work</a></li>
+          <li><a href="/about/"><span class="mast__n" aria-hidden="true">03</span>About</a></li>
+          <li><a href="/contact/"><span class="mast__n" aria-hidden="true">04</span>Contact</a></li>
+        </ul>
+        <div class="mast__tools">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><span class="theme-toggle__icon" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+          <a class="br" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener"><span>Book a call</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nf wrap" data-field-host aria-labelledby="nf-title">
+      <canvas class="hero__field nf__field" data-field aria-hidden="true"></canvas>
+      <div class="case-head__meta label">
+        <span>N° 404 — Missing page</span>
+        <span class="case-head__mid">Erratum</span>
+        <span class="nf__path" data-nf-path></span>
+      </div>
+      <p class="nf__num" aria-hidden="true"><span class="nf__reel" data-nf-digit="4">4</span><span class="nf__reel nf__reel--mid" data-nf-digit="0">0</span><span class="nf__reel" data-nf-digit="4">4</span><span class="nf__scan"></span></p>
+      <h1 class="nf__title" id="nf-title">This page is <em>off the grid.</em></h1>
+      <p class="nf__lede">The address may be mistyped, or the page has moved. Everything else is where you left it.</p>
+      <p class="nf__links"><a class="br" href="/"><span>Return to the site</span></a><a class="br" href="/#work"><span>See the work</span></a></p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var p = document.querySelector('[data-nf-path]');
+      if (p) { var t = location.pathname; p.textContent = t.length > 34 ? t.slice(0, 33) + '…' : t; }
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reels = [].slice.call(document.querySelectorAll('[data-nf-digit]'));
+      function spin(el, i, long) {
+        var end = el.getAttribute('data-nf-digit'), n = (long ? 12 : 7) + i * (long ? 4 : 3), k = 0;
+        el.classList.add('is-spin');
+        (function tick() {
+          if (k++ >= n) { el.textContent = end; el.classList.remove('is-spin'); el.classList.add('is-set'); return; }
+          el.textContent = Math.floor(Math.random() * 10);
+          setTimeout(tick, 34 + k * k * (long ? 0.5 : 1.2));
+        })();
+      }
+      if (!still) {
+        reels.forEach(function (el, i) { spin(el, i, true); });
+        var num = document.querySelector('.nf__num');
+        if (num) num.addEventListener('pointerenter', function () {
+          if (document.querySelector('.nf__reel.is-spin')) return;
+          reels.forEach(function (el, i) { spin(el, i, false); });
+        });
+      }
+    })();
+  </script>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <hr class="rule" data-reveal="rule">
+      <div class="foot-cols">
+        <nav aria-label="Footer">
+          <p class="label">Index</p>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="label">Case studies</p>
+          <ul>
+            <li><a href="/work/theia/">Theia</a></li>
+            <li><a href="/work/databook/">Databook</a></li>
+            <li><a href="/work/billups/">Billups</a></li>
+            <li><a href="/work/vacasa/">Vacasa</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Elsewhere</p>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/offonoll/" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://drive.google.com/open?id=1pYPnJaDUFcXSYhq6LTw6lWmLsffwWaNq&amp;usp=drive_fs" target="_blank" rel="noopener">Résumé, PDF <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener">Book a Call <span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="foot-cols__colophon">
+          <p class="label">Colophon</p>
+          <p>Set in Instrument Serif, Newsreader, Geist and Geist Mono. Originally from Barcelona, Spain, and now based in Austin, TX, USA.</p>
+        </div>
+      </div>
+      <hr class="rule" data-reveal="rule">
+      <div class="foot-folio label">
+        <span>© 2026 Oscar Font</span>
+        <span class="foot-folio__mid">404</span>
+        <a href="#top" data-top>Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

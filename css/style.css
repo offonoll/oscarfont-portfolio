@@ -1204,3 +1204,30 @@ html:not(.js) .theme-toggle { display: none; }
 h4 { margin: 0; font-weight: 400; }
 @media (min-width: 900px) { .case-head__title--long { font-size: clamp(4rem, 8.6vw, 9rem); } }
 @media (max-width: 899px) { .case-head__title--long { font-size: clamp(3.6rem, 17vw, 9rem); } }
+
+
+/* 14 — Not found ------------------------------------------------------------ */
+.nf { position: relative; isolation: isolate; padding-top: 1rem; padding-bottom: clamp(4rem, 9vw, 8rem); min-height: 72vh; }
+.nf__field { -webkit-mask-image: linear-gradient(#000 0, #000 60%, transparent 100%); mask-image: linear-gradient(#000 0, #000 60%, transparent 100%); }
+.nf__path { font-family: var(--mono); text-transform: none; letter-spacing: 0; }
+.nf__num {
+  position: relative; display: inline-flex; margin: clamp(1.5rem, 4vw, 3.5rem) 0 0 -.04em; overflow: hidden;
+  font-family: var(--display); font-size: clamp(8rem, 31vw, 27rem); line-height: .8; letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums; padding-bottom: .06em; cursor: default;
+}
+.nf__reel { display: inline-block; min-width: .52em; text-align: center; transition: color .5s var(--ease); }
+.nf__reel.is-spin { color: var(--ink-2); filter: blur(.012em); transform: translateY(.02em); }
+.nf__reel.is-set { animation: nf-land .5s var(--ease) both; }
+.nf__reel--mid.is-set { color: var(--accent); font-style: italic; }
+@keyframes nf-land { from { transform: translateY(-.09em); } 60% { transform: translateY(.02em); } to { transform: none; } }
+.nf__scan {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent); opacity: 0;
+  box-shadow: 0 -1.2em 1.6em .2em color-mix(in srgb, var(--accent) 22%, transparent);
+  animation: nf-scan 3.4s linear 1.6s infinite;
+}
+@keyframes nf-scan { 0% { transform: translateY(0); opacity: 0; } 8% { opacity: .9; } 85% { opacity: .9; } 100% { transform: translateY(calc(clamp(8rem, 31vw, 27rem) * .86)); opacity: 0; } }
+.nf__title { margin: clamp(1.25rem, 3vw, 2.5rem) 0 0; font-family: var(--display); font-size: clamp(2.2rem, 5vw, 4.75rem); line-height: 1; letter-spacing: -.02em; }
+.nf__lede { margin-top: 1rem; max-width: 26em; font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; color: var(--ink-2); }
+.nf__links { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; margin-top: 2rem; }
+@media (prefers-reduced-motion: reduce) { .nf__scan { display: none; } .nf__reel.is-set { animation: none; } }
+@media print { .nf__scan, .nf__field { display: none; } }

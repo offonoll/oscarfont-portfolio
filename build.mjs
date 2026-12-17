@@ -1059,6 +1059,53 @@ ${footer(root, `Contact — p. ${PAGES} / ${PAGES}`)}`;
 
 /* ------------------------------------------------------------------ emit */
 
+function notFoundPage() {
+  // Served by GitHub Pages for any unknown address, at any depth, so every path is absolute.
+  const root = '/';
+  return `${head(root, 'Page not found — Oscar Font', 'This page does not exist. Return to the portfolio of Oscar Font, product designer.')}
+${header(root, '')}
+  <main id="main">
+    <section class="nf wrap" data-field-host aria-labelledby="nf-title">
+      <canvas class="hero__field nf__field" data-field aria-hidden="true"></canvas>
+      <div class="case-head__meta label">
+        <span>N° 404 — Missing page</span>
+        <span class="case-head__mid">Erratum</span>
+        <span class="nf__path" data-nf-path></span>
+      </div>
+      <p class="nf__num" aria-hidden="true"><span class="nf__reel" data-nf-digit="4">4</span><span class="nf__reel nf__reel--mid" data-nf-digit="0">0</span><span class="nf__reel" data-nf-digit="4">4</span><span class="nf__scan"></span></p>
+      <h1 class="nf__title" id="nf-title">This page is <em>off the grid.</em></h1>
+      <p class="nf__lede">The address may be mistyped, or the page has moved. Everything else is where you left it.</p>
+      <p class="nf__links">${br('/', 'Return to the site')}${br('/#work', 'See the work')}</p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var p = document.querySelector('[data-nf-path]');
+      if (p) { var t = location.pathname; p.textContent = t.length > 34 ? t.slice(0, 33) + '…' : t; }
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reels = [].slice.call(document.querySelectorAll('[data-nf-digit]'));
+      function spin(el, i, long) {
+        var end = el.getAttribute('data-nf-digit'), n = (long ? 12 : 7) + i * (long ? 4 : 3), k = 0;
+        el.classList.add('is-spin');
+        (function tick() {
+          if (k++ >= n) { el.textContent = end; el.classList.remove('is-spin'); el.classList.add('is-set'); return; }
+          el.textContent = Math.floor(Math.random() * 10);
+          setTimeout(tick, 34 + k * k * (long ? 0.5 : 1.2));
+        })();
+      }
+      if (!still) {
+        reels.forEach(function (el, i) { spin(el, i, true); });
+        var num = document.querySelector('.nf__num');
+        if (num) num.addEventListener('pointerenter', function () {
+          if (document.querySelector('.nf__reel.is-spin')) return;
+          reels.forEach(function (el, i) { spin(el, i, false); });
+        });
+      }
+    })();
+  </script>
+${footer(root, '404', false)}`;
+}
+
 function emit(path, html) {
   const file = join(OUT, path);
   mkdirSync(dirname(file), { recursive: true });
@@ -1070,3 +1117,4 @@ emit('index.html', homePage());
 WORKS.forEach((w, i) => emit(`work/${w.slug}/index.html`, casePage(w, i)));
 emit('about/index.html', aboutPage());
 emit('contact/index.html', contactPage());
+emit('404.html', notFoundPage());
