@@ -3,106 +3,167 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oscar Font Portfolio</title>
-  <meta name="description" content="Senior Product Designer and UX Strategist based in Austin, design B2B SaaS products through systems thinking, research, and collaboration. Focused on scalable, user-centered design that bridges product, engineering, and business goals with clarity.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Oscar Font Portfolio">
-  <meta property="og:description" content="Senior Product Designer and UX Strategist based in Austin, design B2B SaaS products through systems thinking, research, and collaboration. Focused on scalable, user-centered design that bridges product, engineering, and business goals with clarity.">
+  <title>Oscar Font — Product Designer</title>
+  <meta name="description" content="Contact Oscar Font, product designer. Send a message or book a 15–30 minute call.">
+  <meta property="og:title" content="Contact — Oscar Font">
+  <meta property="og:description" content="Contact Oscar Font, product designer. Send a message or book a 15–30 minute call.">
   <meta property="og:image" content="../assets/img/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/img/favicon.png">
-  <link rel="preload" href="../assets/fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <meta name="theme-color" content="#FAF8F3">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Marks the page as script-enabled before first paint (reveals are opt-in), flags the
+       first visit of the session for the intro wipe, applies a saved light/dark choice, and restores everything if main.js never runs. -->
+  <script>
+    (function (h) {
+      h.classList.add('js');
+      try {
+        var t = localStorage.getItem('edl-theme');
+        if (t === 'dark' || t === 'light') h.setAttribute('data-theme', t);
+      } catch (e) {}
+      try {
+        if (!sessionStorage.getItem('edl-seen')) { h.classList.add('first-load'); sessionStorage.setItem('edl-seen', '1'); }
+      } catch (e) {}
+      addEventListener('pagereveal', function (e) { if (e.viewTransition) h.classList.add('vt'); });
+      setTimeout(function () { if (!window.__editorialReady) h.classList.remove('js'); }, 4000);
+    })(document.documentElement);
+  </script>
 </head>
-<body>
 
-  <!-- ===== Navigation (same on every page) ===== -->
-  <header class="nav">
-    <div class="nav__bar">
-      <a class="nav__brand" href="../">Oscar Font</a>
-      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <svg class="icon-menu" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
-        <svg class="icon-close" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
-      </button>
-      <nav class="nav__links" id="nav-links" aria-label="Main">
-        <a href="../works/">Work</a>
-        <a href="../about/">About</a>
-        <a href="../contact/" aria-current="page">Contact</a>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wipe" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <div class="folio wrap label">
+      <span>Oscar Font — Portfolio</span>
+      <span class="folio__mid">Product Design · Ed. 2026</span>
+      <span>Austin, TX <span data-clock></span></span>
+    </div>
+    <div class="mast wrap">
+      <a class="mast__brand" href="../" aria-label="Oscar Font — home">Oscar Font</a>
+      <button class="mast__toggle" type="button" aria-expanded="false" aria-controls="menu"><span data-open>Menu</span><span data-close>Close</span></button>
+      <nav class="mast__nav" id="menu" aria-label="Primary">
+        <ul>
+          <li><a href="../"><span class="mast__n" aria-hidden="true">01</span>Index</a></li>
+          <li><a href="../#work"><span class="mast__n" aria-hidden="true">02</span>Work</a></li>
+          <li><a href="../about/"><span class="mast__n" aria-hidden="true">03</span>About</a></li>
+          <li><a href="../contact/" aria-current="page"><span class="mast__n" aria-hidden="true">04</span>Contact</a></li>
+        </ul>
+        <div class="mast__tools">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><span class="theme-toggle__icon" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+          <a class="br" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener"><span>Book a call</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main class="contact">
-    <div class="container">
-      <h1 class="t-h1"><span class="muted">Do you have follow up questions? </span>let’s talk!</h1>
+  <main id="main">
+    <section class="contact wrap">
+      <div class="case-head__meta label">
+        <span><span data-scramble>N° 04</span> — Contact</span>
+        <span class="case-head__mid">Correspondence</span>
+        <span>Austin, TX</span>
+      </div>
+      <h1 class="page-head__title contact__title" data-reveal="lines">Do you have follow up questions? <em>Let’s talk!</em></h1>
 
+      <hr class="rule rule--ink" data-reveal="rule">
       <div class="contact__grid">
-        <div class="call-card">
-          <div class="call-card__body">
-            <img src="../assets/img/oscar-contact.png" width="600" height="600" alt="Oscar Font">
-            <div class="call-card__text">
-              <p class="t-h5">Prefer a quick chat? <span class="muted">Let’s hop on a call and explore the best way to learn from each other.</span></p>
-              <span class="pill">approximately 15-30 minutes</span>
-            </div>
-          </div>
-          <a class="btn btn--outline btn--block" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener">Book a Call</a>
+        <div class="contact__call">
+          <p class="label"><span data-scramble>A</span> — By call</p>
+          <figure class="contact__portrait" data-reveal="curtain">
+            <div class="plate__frame"><img src="../assets/img/oscar-contact.png" width="600" height="600" alt="Oscar Font"></div>
+          </figure>
+          <p class="contact__lede" data-reveal="fade">Prefer a quick chat? Let’s hop on a call and explore the best way to learn from each other.</p>
+          <p class="label contact__dur" data-reveal="fade">Approximately 15–30 minutes</p>
+          <p data-reveal="fade"><a class="br" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener"><span>Book a Call</span><span class="br__arrow" aria-hidden="true">↗</span></a></p>
         </div>
 
-        <!-- Contact form. Sends through Web3Forms — see README.md → "Contact form". -->
-        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="15834004-2f67-44b0-8c2a-2d4895d7d720">
-          <input type="hidden" name="subject" value="New message from your portfolio">
-          <input type="hidden" name="from_name" value="Portfolio contact form">
-          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="contact__write">
+          <p class="label"><span data-scramble>B</span> — By message</p>
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="15834004-2f67-44b0-8c2a-2d4895d7d720">
+            <input type="hidden" name="subject" value="New message from your portfolio">
+            <input type="hidden" name="from_name" value="Portfolio contact form">
+            <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <label class="field">
-            <span>Name</span>
-            <input type="text" name="name" placeholder="Jane Smith" autocomplete="name">
-          </label>
-          <label class="field">
-            <span>Email</span>
-            <input type="email" name="email" placeholder="yourname@gmail.com" autocomplete="email" required>
-          </label>
-          <label class="field">
-            <span>Your Message</span>
-            <textarea name="message" placeholder="Enter your message" required></textarea>
-          </label>
-          <button class="contact-form__submit" type="submit">Submit</button>
-          <p class="contact-form__status" role="status" aria-live="polite"></p>
-        </form>
+            <label class="field" data-reveal="fade">
+              <span class="label">01 — Name</span>
+              <input type="text" name="name" placeholder="Jane Smith" autocomplete="name">
+            </label>
+            <label class="field" data-reveal="fade">
+              <span class="label">02 — Email</span>
+              <input type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+            </label>
+            <label class="field" data-reveal="fade">
+              <span class="label">03 — Your Message</span>
+              <textarea name="message" rows="5" placeholder="Enter your message" required></textarea>
+            </label>
+            <div class="contact-form__foot" data-reveal="fade">
+              <button class="contact-form__submit" type="submit">Submit</button>
+              <p class="contact-form__status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
 
-  <!-- ===== Footer (same on every page) ===== -->
-  <footer class="footer">
-    <img class="footer__noise" src="../assets/img/noise.webp" alt="" loading="lazy">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__cta">
-          <p class="t-h3"><span class="muted">Book a call, </span>or text me on linkedIn</p>
-          <div class="footer__buttons">
-            <a class="btn btn--light" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener">Book a Call</a>
-            <a class="btn btn--dark" href="https://linkedin.com/in/offonoll/" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>LinkedIn</a>
-          </div>
-        </div>
-        <nav class="footer__nav" aria-label="Footer">
+  <footer class="site-foot">
+    <div class="wrap">
+      <hr class="rule rule--ink" data-reveal="rule">
+      <div class="foot-cta">
+        <p class="label">Correspondence</p>
+        <p class="foot-cta__line" data-reveal="lines"><span class="dim">Book a call,</span> or text me on LinkedIn</p>
+        <p class="foot-cta__links" data-reveal="fade">
+          <a class="br" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener"><span>Book a Call</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+          <a class="br" href="https://www.linkedin.com/in/offonoll/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+      <hr class="rule" data-reveal="rule">
+      <div class="foot-cols">
+        <nav aria-label="Footer">
+          <p class="label">Index</p>
           <ul>
             <li><a href="../">Home</a></li>
-            <li><a href="../works/">Works</a></li>
+            <li><a href="../#work">Work</a></li>
             <li><a href="../about/">About</a></li>
             <li><a href="../contact/">Contact</a></li>
           </ul>
         </nav>
+        <div>
+          <p class="label">Case studies</p>
+          <ul>
+            <li><a href="../work/theia/">Theia</a></li>
+            <li><a href="../work/databook/">Databook</a></li>
+            <li><a href="../work/billups/">Billups</a></li>
+            <li><a href="../work/vacasa/">Vacasa</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Elsewhere</p>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/offonoll/" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://drive.google.com/open?id=1pYPnJaDUFcXSYhq6LTw6lWmLsffwWaNq&amp;usp=drive_fs" target="_blank" rel="noopener">Résumé, PDF <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener">Book a Call <span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="foot-cols__colophon">
+          <p class="label">Colophon</p>
+          <p>Set in Instrument Serif, Newsreader, Geist and Geist Mono. Originally from Barcelona, Spain, and now based in Austin, TX, USA.</p>
+        </div>
       </div>
-      <div class="footer__credit">
-        <p>© 2026 All right reserved</p>
-        <div><p>Created by Oscar Font</p><p>Made in Framer</p></div>
+      <hr class="rule" data-reveal="rule">
+      <div class="foot-folio label">
+        <span>© 2026 Oscar Font</span>
+        <span class="foot-folio__mid">Contact — p. 07 / 07</span>
+        <a href="#top" data-top>Back to top ↑</a>
       </div>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../js/main.js" defer></script>
 </body>
 </html>

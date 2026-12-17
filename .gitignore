@@ -1,1 +1,8 @@
 .DS_Store
+
+# local only: design concepts, research, and unfinished pages
+concepts/
+drafts.local.mjs
+assets/img/plate-*.svg
+work/harness/
+work/undisclosed/

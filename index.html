@@ -3,253 +3,467 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oscar Font Portfolio</title>
-  <meta name="description" content="Senior Product Designer and UX Strategist based in Austin, design B2B SaaS products through systems thinking, research, and collaboration. Focused on scalable, user-centered design that bridges product, engineering, and business goals with clarity.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Oscar Font Portfolio">
-  <meta property="og:description" content="Senior Product Designer and UX Strategist based in Austin, design B2B SaaS products through systems thinking, research, and collaboration. Focused on scalable, user-centered design that bridges product, engineering, and business goals with clarity.">
+  <title>Oscar Font — Product Designer</title>
+  <meta name="description" content="Oscar Font is a senior product designer solving complex B2B challenges. Originally from Barcelona, based in Austin, TX.">
+  <meta property="og:title" content="Oscar Font — Product Designer">
+  <meta property="og:description" content="Oscar Font is a senior product designer solving complex B2B challenges. Originally from Barcelona, based in Austin, TX.">
   <meta property="og:image" content="assets/img/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/img/favicon.png">
-  <link rel="preload" href="assets/fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <meta name="theme-color" content="#FAF8F3">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Marks the page as script-enabled before first paint (reveals are opt-in), flags the
+       first visit of the session for the intro wipe, applies a saved light/dark choice, and restores everything if main.js never runs. -->
+  <script>
+    (function (h) {
+      h.classList.add('js');
+      try {
+        var t = localStorage.getItem('edl-theme');
+        if (t === 'dark' || t === 'light') h.setAttribute('data-theme', t);
+      } catch (e) {}
+      try {
+        if (!sessionStorage.getItem('edl-seen')) { h.classList.add('first-load'); sessionStorage.setItem('edl-seen', '1'); }
+      } catch (e) {}
+      addEventListener('pagereveal', function (e) { if (e.viewTransition) h.classList.add('vt'); });
+      setTimeout(function () { if (!window.__editorialReady) h.classList.remove('js'); }, 4000);
+    })(document.documentElement);
+  </script>
 </head>
-<body>
 
-  <!-- ===== Navigation (same on every page) ===== -->
-  <header class="nav">
-    <div class="nav__bar">
-      <a class="nav__brand" href="./" aria-current="page">Oscar Font</a>
-      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <svg class="icon-menu" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
-        <svg class="icon-close" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
-      </button>
-      <nav class="nav__links" id="nav-links" aria-label="Main">
-        <a href="works/">Work</a>
-        <a href="about/">About</a>
-        <a href="contact/">Contact</a>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wipe" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <div class="folio wrap label">
+      <span>Oscar Font — Portfolio</span>
+      <span class="folio__mid">Product Design · Ed. 2026</span>
+      <span>Austin, TX <span data-clock></span></span>
+    </div>
+    <div class="mast wrap">
+      <a class="mast__brand" href="./" aria-label="Oscar Font — home">Oscar Font</a>
+      <button class="mast__toggle" type="button" aria-expanded="false" aria-controls="menu"><span data-open>Menu</span><span data-close>Close</span></button>
+      <nav class="mast__nav" id="menu" aria-label="Primary">
+        <ul>
+          <li><a href="./" aria-current="page"><span class="mast__n" aria-hidden="true">01</span>Index</a></li>
+          <li><a href="./#work"><span class="mast__n" aria-hidden="true">02</span>Work</a></li>
+          <li><a href="about/"><span class="mast__n" aria-hidden="true">03</span>About</a></li>
+          <li><a href="contact/"><span class="mast__n" aria-hidden="true">04</span>Contact</a></li>
+        </ul>
+        <div class="mast__tools">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><span class="theme-toggle__icon" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+          <a class="br" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener"><span>Book a call</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <!-- ===== Hero ===== -->
-  <header class="hero">
-    <div class="hero__photo"><img src="assets/img/oscar-hero.png" width="600" height="600" alt="Portrait of Oscar Font"></div>
-    <div class="hero__blur"></div>
+  <main id="main">
 
-    <!-- Stats card: stacked on desktop (fans out on hover), expanded on tablet/phone -->
-    <div class="stats">
-      <div class="stats__pill"><span>6+ Startup Apps</span><svg viewBox="0 0 256 256" aria-hidden="true" fill="#7430f7"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg></div>
-      <div class="stats__pill"><span>8+ yrs experiences</span><svg viewBox="0 0 256 256" aria-hidden="true" fill="#00c047"><path d="M101.85,191.14C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Zm122-144a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.4,27.07h0L88,108.7A8,8,0,0,1,76.67,97.39l26.56-26.57A4,4,0,0,0,100.41,64H74.35A15.9,15.9,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A16,16,0,0,0,192,181.65V155.59a4,4,0,0,0-6.83-2.82l-26.57,26.56a8,8,0,0,1-11.71-.42,8.2,8.2,0,0,1,.6-11.1l49.27-49.27h0C223.45,91.86,224.6,59.71,223.85,47.12Z"/></svg></div>
-      <div class="stats__pill"><span>5+ Industries</span><svg viewBox="0 0 256 256" aria-hidden="true" fill="#efce03"><path d="M128,24a104,104,0,1,0,30.57,203.43,7.9,7.9,0,0,0,3.3-2l63.57-63.57a8,8,0,0,0,2-3.31A104.09,104.09,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm82.92,60c-10.29,17.79-27.39,28-46.92,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.08-20a8,8,0,1,1,13.84,8ZM164,120a12,12,0,1,1,12-12A12,12,0,0,1,164,120Z"/></svg></div>
-      <div class="stats__tag">
-        <span class="stats__avatars"><img src="assets/img/avatar-2.png" width="32" height="32" alt=""><img src="assets/img/avatar-3.png" width="32" height="32" alt=""><img src="assets/img/avatar-4.png" width="32" height="32" alt=""></span>
-        Endorsed by colleagues
+    <!-- Introduction: headline over the line field, with the scripted "ask" panel -->
+    <section class="hero" aria-labelledby="hero-title" data-field-host>
+      <canvas class="hero__field" data-field aria-hidden="true"></canvas>
+      <div class="wrap">
+      <div class="hero__meta label">
+        <span><span data-scramble>Index</span> — Introduction</span>
+        <span class="hero__meta-mid">Senior Product Designer</span>
+        <span>Barcelona → Austin, TX</span>
       </div>
-    </div>
 
-    <div class="hero__headline">
-      <p class="status-tag"><span class="status-tag__dot"></span>Happy to hear about your product needs</p>
-      <h1 class="t-h1">👋&nbsp; I'm Oscar!<br>Product designer solving complex B2B challenges.</h1>
-    </div>
-  </header>
+      <div class="hero__grid">
+        <h1 class="hero__title" id="hero-title" data-reveal="lines"><span class="sans">I’m Oscar.</span> Product designer solving complex B2B challenges.</h1>
 
-  <main>
-    <!-- ===== Featured works ===== -->
-    <section class="works">
-      <div class="container">
-        <div class="works__head">
-          <h2 class="t-h2">Featured works</h2>
-          <a class="btn btn--secondary works__all-text" href="works/">All Works <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
-          <a class="icon-btn works__all-icon" href="works/" aria-label="All works"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+        <p class="hero__standfirst" data-reveal="lines">Where user insight meets product strategy to create meaningful, scalable experiences.</p>
+
+        <div class="hero__aside" data-reveal="fade">
+          <p class="hero__links">
+            <a class="br" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener"><span>Book a call</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+            <a class="br" href="#work"><span>Selected work</span></a>
+          </p>
         </div>
-        <div class="work-grid">
-          <a class="work-card" href="works/theia/" style="--card-bg: linear-gradient(#59a8d9, #b87bbf)">
-            <div class="work-card__top">
-              <div class="work-card__shot">
-                <img src="assets/img/thumb-theia.png" width="756" height="491" alt="Theia — New Platform 2.0 screenshot">
-                <img class="work-card__shot-mobile" src="assets/img/thumb-theia-mobile.png" width="225" height="461" alt="">
-              </div>
+
+        <section class="ask" data-demo data-reveal="fade" aria-label="Scripted demo: questions about Oscar, answered with text from this site">
+          <header class="ask__bar label">
+            <span class="ask__name"><i class="ask__dot" aria-hidden="true"></i>Ask the portfolio</span>
+            <span class="ask__meta"><span data-demo-count>1 / 4</span>
+              <button class="ask__toggle" type="button" data-demo-toggle aria-label="Pause demo" aria-pressed="false">Pause</button>
+            </span>
+          </header>
+          <div class="ask__prompt" aria-hidden="true">
+            <span class="label">Q.</span>
+            <span class="ask__text"><span data-demo-prompt>What does Oscar do?</span><i class="ask__caret"></i></span>
+          </div>
+          <div class="ask__chips" role="group" aria-label="Demo questions">
+            <button class="chip" type="button" aria-pressed="true">What does Oscar do?</button>
+            <button class="chip" type="button" aria-pressed="false">Show me his work</button>
+            <button class="chip" type="button" aria-pressed="false">What’s his experience?</button>
+            <button class="chip" type="button" aria-pressed="false">How does he use AI?</button>
+          </div>
+          <div class="ask__thread">
+            <div class="ans">
+              <p class="ans__src label" data-item>A. — Intro</p>
+              <p class="ans__lead" data-stream>I’m Oscar! Product designer solving complex B2B challenges.</p>
+              <p class="ans__text" data-stream>Senior Product Designer. Seasoned and T-shaped designer with depth and breadth. Originally from Barcelona, Spain, and now based in Austin, TX, USA</p>
+              <ul class="ans__tags label">
+                <li data-item>UX strategist</li><li data-item>Researcher</li><li data-item>Critical thinking</li><li data-item>System thinking</li><li data-item>Cross-functional collaborator</li><li data-item>Empath listener</li>
+              </ul>
+              <a class="ans__act" data-item href="about/">Read about Oscar <span class="ans__arr" aria-hidden="true">→</span></a>
             </div>
-            <div class="work-card__meta">
-              <span class="logo-chip"><img src="assets/img/logo-theia.png" width="380" height="84" alt="Theia"></span>
-              <span class="chip">Health Tech</span>
+            <div class="ans" hidden>
+              <p class="ans__src label" data-item>A. — Featured works</p>
+              <p class="ans__text" data-stream>Where user insight meets product strategy to create meaningful, scalable experiences</p>
+              <ul class="ans__works">
+                <li data-item><a href="work/theia/"><img src="assets/img/thumb-theia.png" width="756" height="491" alt="" loading="lazy"><span class="ans__work-name">Theia</span><span class="label">Health Tech</span><span class="ans__arr" aria-hidden="true">→</span></a></li>
+                <li data-item><a href="work/databook/"><img src="assets/img/thumb-databook.png" width="1440" height="900" alt="" loading="lazy"><span class="ans__work-name">Databook</span><span class="label">Insight Sales</span><span class="ans__arr" aria-hidden="true">→</span></a></li>
+                <li data-item><a href="work/billups/"><img src="assets/img/thumb-billups.png" width="1440" height="902" alt="" loading="lazy"><span class="ans__work-name">Billups</span><span class="label">OOH</span><span class="ans__arr" aria-hidden="true">→</span></a></li>
+                <li data-item><a href="work/vacasa/"><img src="assets/img/thumb-vacasa.png" width="1440" height="935" alt="" loading="lazy"><span class="ans__work-name">Vacasa</span><span class="label">Real Estate</span><span class="ans__arr" aria-hidden="true">→</span></a></li>
+              </ul>
             </div>
-            <div class="work-card__text">
-              <h3 class="t-h4">New Platform 2.0</h3>
-              <p>The AE wanted visibility into when the client’s events would influence their strategy, so they could adjust their approach or seize new opportunities accordingly.</p>
+            <div class="ans" hidden>
+              <p class="ans__src label" data-item>A. — Work experiences</p>
+              <p class="ans__text" data-stream>Work experiences in small / mid size Startups</p>
+              <ul class="ans__rows">
+                <li data-item><span class="label num">2025</span><span class="ans__co">Theia</span><span class="ans__role">Founder Product Designer (Contract)</span></li>
+                <li data-item><span class="label num">2023 – 2024</span><span class="ans__co">Databook</span><span class="ans__role">Senior UX Product Designer</span></li>
+                <li data-item><span class="label num">2019 – 2022</span><span class="ans__co">Billups</span><span class="ans__role">Senior UX Product Designer</span></li>
+                <li data-item><span class="label num">2018 – 2019</span><span class="ans__co">Vacasa</span><span class="ans__role">Senior UX Product Designer</span></li>
+              </ul>
+              <a class="ans__act" data-item href="#experience">Open the ledger <span class="ans__arr" aria-hidden="true">→</span></a>
             </div>
-          </a>
-          <a class="work-card" href="works/databook/" style="--card-bg: linear-gradient(#fb3f3c, #691d18)">
-            <div class="work-card__top">
-              <div class="work-card__shot">
-                <img src="assets/img/thumb-databook.png" width="1440" height="900" alt="Databook — Notification and Integrations screenshot">
-              </div>
+            <div class="ans" hidden>
+              <p class="ans__src label" data-item>A. — Adjusting to the Future</p>
+              <p class="ans__lead" data-stream>Leveraging AI tools to research and create more designs with less time.</p>
+              <p class="ans__text" data-stream>Creating AI agentic flows to automate simple tasks.</p>
+              <p class="ans__text ans__tool" data-stream>Chat GPT, Claude, Cursor with Figma MCP, Gemini to research, create reports and build realistic prototypes.</p>
+              <a class="ans__act" data-item href="#stack">See the stack <span class="ans__arr" aria-hidden="true">→</span></a>
             </div>
-            <div class="work-card__meta">
-              <span class="logo-chip"><img src="assets/img/logo-databook.png" width="388" height="82" alt="Databook"></span>
-              <span class="chip">Insight Sales</span>
-            </div>
-            <div class="work-card__text">
-              <h3 class="t-h4">Notification and Integrations</h3>
-              <p>The AE wanted visibility into when the client’s events would influence their strategy, so they could adjust their approach or seize new opportunities accordingly.</p>
-            </div>
-          </a>
-          <a class="work-card" href="works/billups/" style="--card-bg: linear-gradient(#3e76d2, #1ebcab)">
-            <div class="work-card__top">
-              <div class="work-card__shot">
-                <img src="assets/img/thumb-billups.png" width="1440" height="902" alt="Billups — New Platform 2.0 screenshot">
-              </div>
-            </div>
-            <div class="work-card__meta">
-              <span class="logo-chip"><img src="assets/img/logo-billups.png" width="560" height="166" alt="Billups"></span>
-              <span class="chip">OOH</span>
-            </div>
-            <div class="work-card__text">
-              <h3 class="t-h4">New Platform 2.0</h3>
-              <p>Users abandoned the tool due to limited functionality and a poor user experience. Additionally, legacy code issues restricted scalability and hindered the development of new features.</p>
-            </div>
-          </a>
-          <a class="work-card" href="works/vacasa/" style="--card-bg: linear-gradient(#ffac04, #ffe700)">
-            <div class="work-card__top">
-              <div class="work-card__shot">
-                <img src="assets/img/thumb-vacasa.png" width="1440" height="935" alt="Vacasa — Vestimator Report screenshot">
-              </div>
-            </div>
-            <div class="work-card__meta">
-              <span class="logo-chip"><img src="assets/img/logo-vacasa.png" width="410" height="100" alt="Vacasa"></span>
-              <span class="chip">Real Estate</span>
-            </div>
-            <div class="work-card__text">
-              <h3 class="t-h4">Vestimator Report</h3>
-              <p>How to provide vacation-rental data to new investors so they list their new properties with Vacasa.</p>
-            </div>
-          </a>
+          </div>
+          <p class="ask__note label">Scripted demo — every answer is Oscar’s own text.</p>
+        </section>
+      </div>
+
+      <dl class="facts">
+        <div class="facts__item" data-reveal="fade">
+          <dt class="label">Industries</dt><dd>5+</dd>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== Work experience ===== -->
-    <section class="section">
-      <div class="container">
-        <h2 class="t-h2">Work experiences small / mid size Startups</h2>
-        <ul class="xp-list">
-          <li class="xp">
-            <div class="xp__logo"><img src="assets/img/logo-theia.png" width="380" height="84" alt="Theia" loading="lazy"></div>
-            <p class="xp__role t-h5"><span>Founder Product Designer (Contract)</span></p>
-            <p class="xp__meta"><span>Health Tech</span><span>2025</span></p>
-          </li>
-          <li class="xp">
-            <div class="xp__logo"><img src="assets/img/logo-databook.png" width="388" height="82" alt="Databook" loading="lazy"></div>
-            <p class="xp__role t-h5"><span>Senior UX Product Designer</span></p>
-            <p class="xp__meta"><span>Insight Sales</span><span>2023 – 2024</span></p>
-          </li>
-          <li class="xp">
-            <div class="xp__logo"><img src="assets/img/logo-billups.png" width="560" height="166" alt="Billups" loading="lazy"></div>
-            <p class="xp__role t-h5"><span>Senior UX Product Designer</span></p>
-            <p class="xp__meta"><span><span class="not-tablet">Out Of Home Marketing </span>(OOH)</span><span>2019 - 2022</span></p>
-          </li>
-          <li class="xp">
-            <div class="xp__logo"><img src="assets/img/logo-vacasa.png" width="410" height="100" alt="Vacasa" loading="lazy"></div>
-            <p class="xp__role t-h5"><span>Senior UX Product Designer</span></p>
-            <p class="xp__meta"><span>Real Estate</span><span>2018 - 2019</span></p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== Tools ===== -->
-    <section class="section">
-      <div class="container">
-        <h2 class="t-h2">My stacks</h2>
-        <ul class="stack-grid">
-          <li class="stack">
-            <img src="assets/img/tool-figma.png" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">Figma</h3>
-              <p>Super power tool for mapping flows, wireframes, prototypes, and testing.</p>
-            </div>
-          </li>
-          <li class="stack">
-            <img src="assets/img/tool-ai.png" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">AI Tools</h3>
-              <p>Chat GPT, Claude, Cursor with Figma MCP, Gemini to research, create reports and build realistic prototypes.</p>
-            </div>
-          </li>
-          <li class="stack">
-            <img src="assets/img/tool-framer.png" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">Framer</h3>
-              <p>Great tool to create landing pages for marketing. Made this site in Framer.</p>
-            </div>
-          </li>
-          <li class="stack">
-            <img src="assets/img/tool-clickup.jpeg" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">Clickup</h3>
-              <p>Manage initiatives and documention as a source of truth for the team.</p>
-            </div>
-          </li>
-          <li class="stack">
-            <img src="assets/img/tool-miro.png" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">Miro</h3>
-              <p>The easiest way to maps ideas and document research.</p>
-            </div>
-          </li>
-          <li class="stack">
-            <img src="assets/img/tool-slack.png" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">Slack</h3>
-              <p>Share communication with the team and ad-hoc meetings.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== Statement ===== -->
-    <section class="section statement">
-      <div class="container">
-        <div class="statement__row">
-          <p class="t-h4">Adjusting to the Future</p>
-          <h2 class="t-h2"><span class="muted">Leveraging AI tools to research and create more designs with less time. </span>Creating AI agentic flows to automate simple tasks.</h2>
+        <div class="facts__item" data-reveal="fade" style="--d:.08s">
+          <dt class="label">Yrs experience</dt><dd>8+</dd>
         </div>
+        <div class="facts__item" data-reveal="fade" style="--d:.16s">
+          <dt class="label">Startup Apps</dt><dd>6+</dd>
+        </div>
+      </dl>
       </div>
     </section>
-  </main>
 
-  <!-- ===== Footer (same on every page) ===== -->
-  <div class="band"><img src="assets/img/footer-gradient.png" alt="" loading="lazy"></div>
-  <footer class="footer">
-    <img class="footer__noise" src="assets/img/noise.webp" alt="" loading="lazy">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__cta">
-          <p class="t-h3"><span class="muted">Book a call, </span>or text me on linkedIn</p>
-          <div class="footer__buttons">
-            <a class="btn btn--light" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener">Book a Call</a>
-            <a class="btn btn--dark" href="https://linkedin.com/in/offonoll/" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>LinkedIn</a>
+    <!-- 01 — Profile: the portrait and the short list -->
+    <section class="intro wrap" id="profile" aria-labelledby="profile-title">
+      <header class="sec-head">
+        <hr class="rule rule--ink" data-reveal="rule">
+        <div class="sec-head__row label">
+          <span class="sec-head__no" data-scramble>01</span>
+          <p class="sec-head__title">Profile</p>
+          <span class="sec-head__aside">Barcelona → Austin, TX</span>
+        </div>
+      </header>
+      <div class="intro__grid">
+        <figure class="intro__portrait" data-reveal="curtain">
+          <div class="plate__frame"><img src="assets/img/oscar-hero.png" width="600" height="600" alt="Portrait of Oscar Font"></div>
+          <figcaption class="label"><span data-scramble>Fig. 0</span> — Oscar Font</figcaption>
+        </figure>
+        <div class="intro__body">
+          <h2 id="profile-title" data-reveal="lines">Senior Product Designer.</h2>
+          <ul class="traits">
+            <li data-reveal="fade"><span class="label" aria-hidden="true">01</span>UX strategist, researcher, critical thinking, system thinking.</li>
+            <li data-reveal="fade"><span class="label" aria-hidden="true">02</span>Cross-functional collaborator, empath listener.</li>
+            <li data-reveal="fade"><span class="label" aria-hidden="true">03</span>Solving complex B2B SaaS challenges.</li>
+            <li data-reveal="fade"><span class="label" aria-hidden="true">04</span>Seasoned and T-shaped designer with depth and breadth.</li>
+            <li data-reveal="fade"><span class="label" aria-hidden="true">05</span>Originally from Barcelona, Spain, and now based in Austin, TX, USA</li>
+          </ul>
+          <div class="intro__foot" data-reveal="fade">
+            <div class="endorsed">
+              <span class="endorsed__faces" aria-hidden="true">
+                <img src="assets/img/avatar-2.png" width="1024" height="1024" alt="" loading="lazy">
+                <img src="assets/img/avatar-3.png" width="1024" height="1024" alt="" loading="lazy">
+                <img src="assets/img/avatar-4.png" width="1024" height="1024" alt="" loading="lazy">
+              </span>
+              <span class="label">Endorsed by colleagues</span>
+            </div>
+            <a class="br" href="about/"><span>About Oscar</span></a>
           </div>
         </div>
-        <nav class="footer__nav" aria-label="Footer">
+      </div>
+    </section>
+
+    <!-- 02 — Selected work -->
+    <section class="work wrap" id="work" aria-labelledby="work-title">
+      <header class="sec-head">
+        <hr class="rule rule--ink" data-reveal="rule">
+        <div class="sec-head__row label">
+          <span class="sec-head__no" data-scramble>02</span>
+          <h2 class="sec-head__title" id="work-title">Selected work</h2>
+          <span class="sec-head__aside">4 case studies, 2018 — 2025</span>
+        </div>
+      </header>
+
+      <div class="work__body">
+        <ol class="work-list">
+          <li class="work-era label"><span class="work-era__dot" aria-hidden="true"></span><h3>Pre-AI era</h3><span>4 case studies, 2018 — 2025</span></li>
+          <li class="work-item" data-caption="Theia, New Platform 2.0">
+            <a class="work-row" href="work/theia/">
+              <span class="work-row__no label" aria-hidden="true">01</span>
+              <h4 class="work-row__name"><span class="mask" data-reveal="mask"><span style="view-transition-name: vt-theia">Theia</span></span></h4>
+              <p class="work-row__meta label">
+                <span data-scramble>Health Tech</span>
+                <span data-scramble>New Platform 2.0</span>
+                <span class="num">2025</span>
+              </p>
+              <p class="work-row__blurb">The AE wanted visibility into when the client’s events would influence their strategy, so they could adjust their approach or seize new opportunities accordingly.</p>
+              <span class="work-row__more label">Read case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="work-item__plate" href="work/theia/" tabindex="-1" aria-hidden="true" data-reveal="curtain">
+              <span class="plate__frame"><img src="assets/img/thumb-theia.png" width="756" height="491" alt="" loading="lazy" decoding="async"></span>
+            </a>
+          </li>
+          <li class="work-item" data-caption="Databook, Notification and Integrations">
+            <a class="work-row" href="work/databook/">
+              <span class="work-row__no label" aria-hidden="true">02</span>
+              <h4 class="work-row__name"><span class="mask" data-reveal="mask"><span style="view-transition-name: vt-databook">Databook</span></span></h4>
+              <p class="work-row__meta label">
+                <span data-scramble>Insight Sales</span>
+                <span data-scramble>Notification and Integrations</span>
+                <span class="num">2023–2024</span>
+              </p>
+              <p class="work-row__blurb">The AE wanted visibility into when the client’s events would influence their strategy, so they could adjust their approach or seize new opportunities accordingly.</p>
+              <span class="work-row__more label">Read case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="work-item__plate" href="work/databook/" tabindex="-1" aria-hidden="true" data-reveal="curtain">
+              <span class="plate__frame"><img src="assets/img/thumb-databook.png" width="1440" height="900" alt="" loading="lazy" decoding="async"></span>
+            </a>
+          </li>
+          <li class="work-item" data-caption="Billups, New Platform 2.0">
+            <a class="work-row" href="work/billups/">
+              <span class="work-row__no label" aria-hidden="true">03</span>
+              <h4 class="work-row__name"><span class="mask" data-reveal="mask"><span style="view-transition-name: vt-billups">Billups</span></span></h4>
+              <p class="work-row__meta label">
+                <span data-scramble>OOH</span>
+                <span data-scramble>New Platform 2.0</span>
+                <span class="num">2019–2022</span>
+              </p>
+              <p class="work-row__blurb">Users abandoned the tool due to limited functionality and a poor user experience. Additionally, legacy code issues restricted scalability and hindered the development of new features.</p>
+              <span class="work-row__more label">Read case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="work-item__plate" href="work/billups/" tabindex="-1" aria-hidden="true" data-reveal="curtain">
+              <span class="plate__frame"><img src="assets/img/thumb-billups.png" width="1440" height="902" alt="" loading="lazy" decoding="async"></span>
+            </a>
+          </li>
+          <li class="work-item" data-caption="Vacasa, Vestimator Report">
+            <a class="work-row" href="work/vacasa/">
+              <span class="work-row__no label" aria-hidden="true">04</span>
+              <h4 class="work-row__name"><span class="mask" data-reveal="mask"><span style="view-transition-name: vt-vacasa">Vacasa</span></span></h4>
+              <p class="work-row__meta label">
+                <span data-scramble>Real Estate</span>
+                <span data-scramble>Vestimator Report</span>
+                <span class="num">2018–2019</span>
+              </p>
+              <p class="work-row__blurb">How to provide vacation-rental data to new investors so they list their new properties with Vacasa.</p>
+              <span class="work-row__more label">Read case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="work-item__plate" href="work/vacasa/" tabindex="-1" aria-hidden="true" data-reveal="curtain">
+              <span class="plate__frame"><img src="assets/img/thumb-vacasa.png" width="1440" height="935" alt="" loading="lazy" decoding="async"></span>
+            </a>
+          </li>
+        </ol>
+
+        <!-- Desktop only: one docked plate that trails the pointer and swaps with the hovered row. -->
+        <div class="work-stage" aria-hidden="true">
+          <div class="work-stage__frame">
+            <img class="is-active" src="assets/img/thumb-theia.png" width="756" height="491" alt="" loading="lazy" decoding="async">
+            <img src="assets/img/thumb-databook.png" width="1440" height="900" alt="" loading="lazy" decoding="async">
+            <img src="assets/img/thumb-billups.png" width="1440" height="902" alt="" loading="lazy" decoding="async">
+            <img src="assets/img/thumb-vacasa.png" width="1440" height="935" alt="" loading="lazy" decoding="async">
+          </div>
+          <p class="work-stage__cap label"><span class="work-stage__fig">Plate 01</span> — <span class="work-stage__name">Theia, New Platform 2.0</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — Experience -->
+    <section class="exp wrap" id="experience" aria-labelledby="exp-title">
+      <header class="sec-head">
+        <hr class="rule rule--ink" data-reveal="rule">
+        <div class="sec-head__row label">
+          <span class="sec-head__no" data-scramble>03</span>
+          <p class="sec-head__title">Experience</p>
+          <span class="sec-head__aside">2018 — 2025</span>
+        </div>
+      </header>
+      <div class="split">
+        <div class="split__lede">
+          <h2 id="exp-title" data-reveal="lines">Work experiences</h2>
+          <p class="label" data-reveal="fade">Small / mid size Startups</p>
+        </div>
+        <div class="split__main">
+        <table class="ledger">
+          <thead>
+            <tr class="label"><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Industry</th><th scope="col" class="num">Years</th></tr>
+          </thead>
+          <tbody>
+            <tr data-reveal="fade">
+              <th scope="row"><a href="work/theia/" aria-label="Theia case study"><img class="logo" src="assets/img/logo-theia.png" width="380" height="84" alt="Theia" loading="lazy"></a></th>
+              <td class="ledger__role">Founder Product Designer (Contract)</td>
+              <td class="ledger__ind">Health Tech</td>
+              <td class="num">2025</td>
+            </tr>
+            <tr data-reveal="fade">
+              <th scope="row"><a href="work/databook/" aria-label="Databook case study"><img class="logo" src="assets/img/logo-databook.png" width="388" height="82" alt="Databook" loading="lazy"></a></th>
+              <td class="ledger__role">Senior UX Product Designer</td>
+              <td class="ledger__ind">Insight Sales</td>
+              <td class="num">2023 – 2024</td>
+            </tr>
+            <tr data-reveal="fade">
+              <th scope="row"><a href="work/billups/" aria-label="Billups case study"><img class="logo" src="assets/img/logo-billups.png" width="560" height="166" alt="Billups" loading="lazy"></a></th>
+              <td class="ledger__role">Senior UX Product Designer</td>
+              <td class="ledger__ind">Out Of Home Marketing (OOH)</td>
+              <td class="num">2019 – 2022</td>
+            </tr>
+            <tr data-reveal="fade">
+              <th scope="row"><a href="work/vacasa/" aria-label="Vacasa case study"><img class="logo" src="assets/img/logo-vacasa.png" width="410" height="100" alt="Vacasa" loading="lazy"></a></th>
+              <td class="ledger__role">Senior UX Product Designer</td>
+              <td class="ledger__ind">Real Estate</td>
+              <td class="num">2018 – 2019</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — Stack -->
+    <section class="stacks wrap" id="stack" aria-labelledby="stack-title">
+      <header class="sec-head">
+        <hr class="rule rule--ink" data-reveal="rule">
+        <div class="sec-head__row label">
+          <span class="sec-head__no" data-scramble>04</span>
+          <p class="sec-head__title">Stack</p>
+          <span class="sec-head__aside">Tools</span>
+        </div>
+      </header>
+      <div class="split">
+        <div class="split__lede">
+          <h2 id="stack-title" data-reveal="lines">My stacks</h2>
+        </div>
+        <div class="split__main">
+        <dl class="stack">
+          <div class="stack__item" data-reveal="fade" style="--d:0s">
+            <dt><span class="label" aria-hidden="true">01</span>Figma</dt>
+            <dd>Super power tool for mapping flows, wireframes, prototypes, and testing.</dd>
+          </div>
+          <div class="stack__item" data-reveal="fade" style="--d:0.08s">
+            <dt><span class="label" aria-hidden="true">02</span>AI Tools</dt>
+            <dd>Chat GPT, Claude, Cursor with Figma MCP, Gemini to research, create reports and build realistic prototypes.</dd>
+          </div>
+          <div class="stack__item" data-reveal="fade" style="--d:0s">
+            <dt><span class="label" aria-hidden="true">03</span>Framer</dt>
+            <dd>Great tool to create landing pages for marketing.</dd>
+          </div>
+          <div class="stack__item" data-reveal="fade" style="--d:0.08s">
+            <dt><span class="label" aria-hidden="true">04</span>Clickup</dt>
+            <dd>Manage initiatives and documention as a source of truth for the team.</dd>
+          </div>
+          <div class="stack__item" data-reveal="fade" style="--d:0s">
+            <dt><span class="label" aria-hidden="true">05</span>Miro</dt>
+            <dd>The easiest way to maps ideas and document research.</dd>
+          </div>
+          <div class="stack__item" data-reveal="fade" style="--d:0.08s">
+            <dt><span class="label" aria-hidden="true">06</span>Slack</dt>
+            <dd>Share communication with the team and ad-hoc meetings.</dd>
+          </div>
+        </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — Adjusting to the Future -->
+    <section class="future" aria-labelledby="future-title">
+      <div class="wrap">
+        <div class="future__meta label">
+          <span data-scramble>05</span>
+          <h2 id="future-title">Adjusting to the Future</h2>
+          <span class="future__aside">On AI</span>
+        </div>
+        <blockquote class="future__quote">
+          <p data-reveal="lines">Leveraging AI tools to research and create more designs with less time. <em>Creating AI agentic flows to automate simple tasks.</em></p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 06 — Contact -->
+    <section class="cta wrap" aria-labelledby="cta-title">
+      <header class="sec-head">
+        <hr class="rule rule--ink" data-reveal="rule">
+        <div class="sec-head__row label">
+          <span class="sec-head__no" data-scramble>06</span>
+          <p class="sec-head__title">Contact</p>
+          <span class="sec-head__aside">Approximately 15–30 minutes</span>
+        </div>
+      </header>
+      <h2 class="cta__title" id="cta-title" data-reveal="lines">Happy to hear about your <em>product needs.</em></h2>
+      <p class="cta__links" data-reveal="fade">
+        <a class="br" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener"><span>Book a Call</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+        <a class="br" href="https://www.linkedin.com/in/offonoll/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+        <a class="br" href="contact/"><span>Write a message</span></a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <hr class="rule" data-reveal="rule">
+      <div class="foot-cols">
+        <nav aria-label="Footer">
+          <p class="label">Index</p>
           <ul>
             <li><a href="./">Home</a></li>
-            <li><a href="works/">Works</a></li>
+            <li><a href="./#work">Work</a></li>
             <li><a href="about/">About</a></li>
             <li><a href="contact/">Contact</a></li>
           </ul>
         </nav>
+        <div>
+          <p class="label">Case studies</p>
+          <ul>
+            <li><a href="work/theia/">Theia</a></li>
+            <li><a href="work/databook/">Databook</a></li>
+            <li><a href="work/billups/">Billups</a></li>
+            <li><a href="work/vacasa/">Vacasa</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Elsewhere</p>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/offonoll/" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://drive.google.com/open?id=1pYPnJaDUFcXSYhq6LTw6lWmLsffwWaNq&amp;usp=drive_fs" target="_blank" rel="noopener">Résumé, PDF <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener">Book a Call <span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="foot-cols__colophon">
+          <p class="label">Colophon</p>
+          <p>Set in Instrument Serif, Newsreader, Geist and Geist Mono. Originally from Barcelona, Spain, and now based in Austin, TX, USA.</p>
+        </div>
       </div>
-      <div class="footer__credit">
-        <p>© 2026 All right reserved</p>
-        <div><p>Created by Oscar Font</p><p>Made in Framer</p></div>
+      <hr class="rule" data-reveal="rule">
+      <div class="foot-folio label">
+        <span>© 2026 Oscar Font</span>
+        <span class="foot-folio__mid">Index — p. 01 / 07</span>
+        <a href="#top" data-top>Back to top ↑</a>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

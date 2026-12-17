@@ -3,266 +3,371 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oscar Font Portfolio</title>
-  <meta name="description" content="Senior Product Designer and UX Strategist based in Austin, design B2B SaaS products through systems thinking, research, and collaboration. Focused on scalable, user-centered design that bridges product, engineering, and business goals with clarity.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Oscar Font Portfolio">
-  <meta property="og:description" content="Senior Product Designer and UX Strategist based in Austin, design B2B SaaS products through systems thinking, research, and collaboration. Focused on scalable, user-centered design that bridges product, engineering, and business goals with clarity.">
+  <title>Oscar Font — Product Designer</title>
+  <meta name="description" content="About Oscar Font: senior product designer, UX strategist and researcher. Originally from Barcelona, now based in Austin, TX.">
+  <meta property="og:title" content="About — Oscar Font">
+  <meta property="og:description" content="About Oscar Font: senior product designer, UX strategist and researcher. Originally from Barcelona, now based in Austin, TX.">
   <meta property="og:image" content="../assets/img/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/img/favicon.png">
-  <link rel="preload" href="../assets/fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <meta name="theme-color" content="#FAF8F3">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Marks the page as script-enabled before first paint (reveals are opt-in), flags the
+       first visit of the session for the intro wipe, applies a saved light/dark choice, and restores everything if main.js never runs. -->
+  <script>
+    (function (h) {
+      h.classList.add('js');
+      try {
+        var t = localStorage.getItem('edl-theme');
+        if (t === 'dark' || t === 'light') h.setAttribute('data-theme', t);
+      } catch (e) {}
+      try {
+        if (!sessionStorage.getItem('edl-seen')) { h.classList.add('first-load'); sessionStorage.setItem('edl-seen', '1'); }
+      } catch (e) {}
+      addEventListener('pagereveal', function (e) { if (e.viewTransition) h.classList.add('vt'); });
+      setTimeout(function () { if (!window.__editorialReady) h.classList.remove('js'); }, 4000);
+    })(document.documentElement);
+  </script>
 </head>
-<body>
 
-  <!-- ===== Navigation (same on every page) ===== -->
-  <header class="nav">
-    <div class="nav__bar">
-      <a class="nav__brand" href="../">Oscar Font</a>
-      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <svg class="icon-menu" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
-        <svg class="icon-close" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
-      </button>
-      <nav class="nav__links" id="nav-links" aria-label="Main">
-        <a href="../works/">Work</a>
-        <a href="../about/" aria-current="page">About</a>
-        <a href="../contact/">Contact</a>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wipe" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <div class="folio wrap label">
+      <span>Oscar Font — Portfolio</span>
+      <span class="folio__mid">Product Design · Ed. 2026</span>
+      <span>Austin, TX <span data-clock></span></span>
+    </div>
+    <div class="mast wrap">
+      <a class="mast__brand" href="../" aria-label="Oscar Font — home">Oscar Font</a>
+      <button class="mast__toggle" type="button" aria-expanded="false" aria-controls="menu"><span data-open>Menu</span><span data-close>Close</span></button>
+      <nav class="mast__nav" id="menu" aria-label="Primary">
+        <ul>
+          <li><a href="../"><span class="mast__n" aria-hidden="true">01</span>Index</a></li>
+          <li><a href="../#work"><span class="mast__n" aria-hidden="true">02</span>Work</a></li>
+          <li><a href="../about/" aria-current="page"><span class="mast__n" aria-hidden="true">03</span>About</a></li>
+          <li><a href="../contact/"><span class="mast__n" aria-hidden="true">04</span>Contact</a></li>
+        </ul>
+        <div class="mast__tools">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><span class="theme-toggle__icon" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+          <a class="br" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener"><span>Book a call</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="about-hero">
-      <div class="container">
-        <h1 class="t-h1"><span class="muted">Oscar crafts strategic, visually compelling digital experiences</span> that drive impact and engagement</h1>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
-        <div class="about-photo"><img src="../assets/img/oscar-about.png" width="600" height="600" alt="Portrait of Oscar Font"></div>
+  <main id="main">
+    <article class="case">
 
-        <div class="panel panel--dark">
-          <h2 class="t-h3">About Me</h2>
-          <div class="prose t-lead">
-            <p>• Senior Product Designer.</p>
-            <p>• UX strategist, researcher, critical thinking, system thinking.</p>
-            <p>• Cross-functional collaborator, empath listener.</p>
-            <p>• Solving complex B2B SaaS challenges.</p>
-            <p>• Seasoned and T-shaped designer with depth and breadth.</p>
-            <p><br>• Originally from Barcelona, Spain, and now based in Austin, TX, USA</p>
-          </div>
-          <div class="panel__actions">
-            <a class="btn btn--dark" href="https://drive.google.com/open?id=1pYPnJaDUFcXSYhq6LTw6lWmLsffwWaNq&amp;usp=drive_fs" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M240,136v64a16,16,0,0,1-16,16H32a16,16,0,0,1-16-16V136a16,16,0,0,1,16-16H72a8,8,0,0,1,0,16H32v64H224V136H184a8,8,0,0,1,0-16h40A16,16,0,0,1,240,136Zm-117.66-2.34a8,8,0,0,0,11.32,0l48-48a8,8,0,0,0-11.32-11.32L136,108.69V24a8,8,0,0,0-16,0v84.69L85.66,74.34A8,8,0,0,0,74.34,85.66ZM200,168a12,12,0,1,0-12,12A12,12,0,0,0,200,168Z"/></svg>PDF</a>
-            <a class="btn btn--dark" href="https://linkedin.com/in/offonoll/" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>LinkedIn</a>
-            <a class="btn btn--light" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener">Book a Call</a>
-          </div>
+      <header class="page-head wrap">
+        <div class="case-head__meta label">
+          <span><span data-scramble>N° 03</span> — About</span>
+          <span class="case-head__mid">Profile</span>
+          <span>Barcelona → Austin, TX</span>
         </div>
+        <h1 class="page-head__title" data-reveal="lines">Oscar crafts strategic, visually compelling digital experiences that <em>drive impact and engagement</em></h1>
+      </header>
 
-        <div class="panel panel--dark">
-          <h2 class="t-h3">AI Podcast</h2>
-          <div class="panel__stack">
-            <p class="t-lead">Made AI to review this page.</p>
-            <div class="player">
-              <audio src="../assets/audio/podcast.mp3" preload="metadata"></audio>
-              <button class="player__toggle" type="button" aria-label="Play">
-                <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M 5.379 1.292 C 4.968 1.033 4.449 1.017 4.023 1.251 C 3.598 1.486 3.334 1.933 3.333 2.419 L 3.333 13.581 C 3.334 14.067 3.598 14.514 4.023 14.749 C 4.449 14.983 4.968 14.967 5.379 14.708 L 14.215 9.127 C 14.602 8.883 14.836 8.457 14.836 8 C 14.836 7.543 14.602 7.117 14.215 6.873 Z"/></svg>
-                <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.5" width="3.5" height="13" rx="1"/><rect x="9.5" y="1.5" width="3.5" height="13" rx="1"/></svg>
-              </button>
-              <p class="player__time"><span data-current>0:00</span> / <span data-total>12:47</span></p>
-              <input class="player__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+      <div class="article wrap">
+        <nav class="article__index" aria-label="Sections">
+          <p class="label">Contents</p>
+          <ol>
+            <li><a href="#about-me"><span class="num" aria-hidden="true">01</span>About me</a></li>
+            <li><a href="#podcast"><span class="num" aria-hidden="true">02</span>AI Podcast</a></li>
+            <li><a href="#driving-success"><span class="num" aria-hidden="true">03</span>Driving Success</a></li>
+            <li><a href="#workshop"><span class="num" aria-hidden="true">04</span>Online Workshop</a></li>
+            <li><a href="#what-i-can-do"><span class="num" aria-hidden="true">05</span>What I can do</a></li>
+            <li><a href="#more"><span class="num" aria-hidden="true">06</span>More about me</a></li>
+            <li><a href="#experience"><span class="num" aria-hidden="true">07</span>Work experiences</a></li>
+            <li><a href="#stacks"><span class="num" aria-hidden="true">08</span>My stacks</a></li>
+          </ol>
+        </nav>
+
+        <div class="article__body">
+
+        <section class="chapter chapter--first" id="about-me">
+          <header class="chapter__head">
+            <hr class="rule" data-reveal="rule">
+            <span class="label chapter__no" data-scramble>01</span>
+            <h2 data-reveal="lines">About Me</h2>
+          </header>
+          <div class="profile">
+            <figure class="profile__portrait" data-reveal="curtain">
+              <div class="plate__frame"><img src="../assets/img/oscar-about.png" width="600" height="600" alt="Portrait of Oscar Font" fetchpriority="high"></div>
+              <figcaption class="label"><span data-scramble>Fig. 1</span> — Oscar Font</figcaption>
+            </figure>
+            <div class="profile__text">
+              <ul class="dash">
+                <li data-reveal="fade">Senior Product Designer.</li>
+                <li data-reveal="fade">UX strategist, researcher, critical thinking, system thinking.</li>
+                <li data-reveal="fade">Cross-functional collaborator, empath listener.</li>
+                <li data-reveal="fade">Solving complex B2B SaaS challenges.</li>
+                <li data-reveal="fade">Seasoned and T-shaped designer with depth and breadth.</li>
+                <li data-reveal="fade">Originally from Barcelona, Spain, and now based in Austin, TX, USA</li>
+              </ul>
+              <p class="profile__links" data-reveal="fade">
+                <a class="br" href="https://drive.google.com/open?id=1pYPnJaDUFcXSYhq6LTw6lWmLsffwWaNq&amp;usp=drive_fs" target="_blank" rel="noopener"><span>PDF</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+                <a class="br" href="https://www.linkedin.com/in/offonoll/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+                <a class="br" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener"><span>Book a Call</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+              </p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="about-section">
-      <div class="container">
-        <div class="panel">
-          <h2 class="t-h3">Driving Success</h2>
-          <div class="panel__block">
-            <p>At Theia Health, I laid the design foundation as the first product designer, created the design system, style tokens, and UI framework to unify product and marketing experiences. I reshaped navigation and wayfinding to resolve major usability issues, earning positive validation from providers, and designed data visualizations and infographics that improved how health metrics were understood and utilized. I also prototyped AI-powered features that analyzed glucose and meal data to generate macro/micronutrient insights. Through cross-functional collaboration and user research, I ensured the product evolved in close alignment with provider needs and usability goals.</p>
-            <a class="btn btn--dark" href="../works/theia/">Review Theia Health</a>
+        <section class="chapter" id="podcast">
+          <header class="chapter__head">
+            <hr class="rule" data-reveal="rule">
+            <span class="label chapter__no" data-scramble>02</span>
+            <h2 data-reveal="lines">AI Podcast</h2>
+          </header>
+          <div class="prose"><p data-reveal="fade">Made AI to review this page.</p></div>
+          <div class="player" data-reveal="fade">
+            <audio src="../assets/audio/podcast.mp3" preload="metadata"></audio>
+            <button class="player__toggle br" type="button" aria-label="Play"><span data-play>Play</span><span data-pause>Pause</span></button>
+            <input class="player__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+            <p class="player__time label"><span data-current>0:00</span> / <span data-total>12:47</span></p>
           </div>
-          <div class="panel__block">
-            <p>At Databook, I effectively decomposed complex problems into manageable tasks, enabling my team to grasp the full scope of the challenges. This included leading the development of a new notifications system and integrating insights with Slack, which resulted in a 20% improvement in user engagement and a 24% adoption rate of integrated features. By thoroughly researching and documenting the problem space, I instilled confidence in our ability to deliver innovative solutions. I successfully delivered on time the MVP1 as well as the long term vision being able to provide scalable solutions.</p>
-            <a class="btn btn--dark" href="../works/databook/">Review Databook</a>
-          </div>
-          <div class="panel__block">
-            <p>At Billups, where I served as the sole full-stack designer and owner, I contributed to the development of a new ecosystem comprising two platforms and a novel design system built from the ground up utilizing Material UI. This involved navigating a traditional industry with limited digitalization and ensuring solutions were both innovative and scalable. Collaborating with the Director of Product, we defined product areas and their functions, then translated these into intuitive user experiences that empowered Planners to create superior proposals more efficiently, driving faster deal closures. There was a large amount of user data and tasks involved in creating the new ecosystem. This created a huge impact since the team departure from the legacy system and paved the way for making this vision a reality.</p>
-            <a class="btn btn--dark" href="../works/billups/">Review Billups</a>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="about-section about-section--tight">
-      <div class="container">
-        <div class="panel">
-          <h2 class="t-h3">Online Workshop: UX Skills</h2>
+        <section class="chapter" id="driving-success">
+          <header class="chapter__head">
+            <hr class="rule" data-reveal="rule">
+            <span class="label chapter__no" data-scramble>03</span>
+            <h2 data-reveal="lines">Driving Success</h2>
+          </header>
+          <div class="success">
+            <div class="success__item">
+              <p class="success__logo" data-reveal="fade"><img class="logo" src="../assets/img/logo-theia.png" width="380" height="84" alt="Theia" loading="lazy"></p>
+              <div class="prose">
+                <p data-reveal="fade">At Theia Health, I laid the design foundation as the first product designer, created the design system, style tokens, and UI framework to unify product and marketing experiences. I reshaped navigation and wayfinding to resolve major usability issues, earning positive validation from providers, and designed data visualizations and infographics that improved how health metrics were understood and utilized. I also prototyped AI-powered features that analyzed glucose and meal data to generate macro/micronutrient insights. Through cross-functional collaboration and user research, I ensured the product evolved in close alignment with provider needs and usability goals.</p>
+                <p data-reveal="fade"><a class="br" href="../work/theia/"><span>Review Theia Health</span></a></p>
+              </div>
+            </div>
+            <div class="success__item">
+              <p class="success__logo" data-reveal="fade"><img class="logo" src="../assets/img/logo-databook.png" width="388" height="82" alt="Databook" loading="lazy"></p>
+              <div class="prose">
+                <p data-reveal="fade">At Databook, I effectively decomposed complex problems into manageable tasks, enabling my team to grasp the full scope of the challenges. This included leading the development of a new notifications system and integrating insights with Slack, which resulted in a 20% improvement in user engagement and a 24% adoption rate of integrated features. By thoroughly researching and documenting the problem space, I instilled confidence in our ability to deliver innovative solutions. I successfully delivered on time the MVP1 as well as the long term vision being able to provide scalable solutions.</p>
+                <p data-reveal="fade"><a class="br" href="../work/databook/"><span>Review Databook</span></a></p>
+              </div>
+            </div>
+            <div class="success__item">
+              <p class="success__logo" data-reveal="fade"><img class="logo" src="../assets/img/logo-billups.png" width="560" height="166" alt="Billups" loading="lazy"></p>
+              <div class="prose">
+                <p data-reveal="fade">At Billups, where I served as the sole full-stack designer and owner, I contributed to the development of a new ecosystem comprising two platforms and a novel design system built from the ground up utilizing Material UI. This involved navigating a traditional industry with limited digitalization and ensuring solutions were both innovative and scalable. Collaborating with the Director of Product, we defined product areas and their functions, then translated these into intuitive user experiences that empowered Planners to create superior proposals more efficiently, driving faster deal closures. There was a large amount of user data and tasks involved in creating the new ecosystem. This created a huge impact since the team departure from the legacy system and paved the way for making this vision a reality.</p>
+                <p data-reveal="fade"><a class="br" href="../work/billups/"><span>Review Billups</span></a></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="workshop">
+          <header class="chapter__head">
+            <hr class="rule" data-reveal="rule">
+            <span class="label chapter__no" data-scramble>04</span>
+            <h2 data-reveal="lines">Online Workshop: UX Skills</h2>
+          </header>
           <div class="prose">
-            <p>In my spare time, I conducted an online workshop for over 30+ designers focused on UX skills throughout various stages of the design process.</p>
-            <p>The goal was to learn what strengths and weaknesses other designers have when going through the design process.</p>
-            <p>The event was a great success and garnered fantastic feedback from attendees.</p>
+            <p data-reveal="fade">In my spare time, I conducted an online workshop for over 30+ designers focused on UX skills throughout various stages of the design process.</p>
+            <p data-reveal="fade">The goal was to learn what strengths and weaknesses other designers have when going through the design process.</p>
+            <p data-reveal="fade">The event was a great success and garnered fantastic feedback from attendees.</p>
           </div>
-        </div>
-        <div class="photo-grid">
-          <img src="../assets/img/workshop-1.png" width="1697" height="1526" alt="Workshop board: UX skills mapping" loading="lazy">
-          <img src="../assets/img/workshop-2.png" width="1344" height="1416" alt="Workshop board: design process stages" loading="lazy">
-          <img src="../assets/img/workshop-3.png" width="2494" height="1256" alt="Workshop board: exercises" loading="lazy">
-          <img src="../assets/img/workshop-4.png" width="1992" height="1378" alt="Workshop results" loading="lazy">
-        </div>
-      </div>
-    </section>
+          <figure class="plate" data-reveal="curtain">
+            <div class="plate__frame"><img src="../assets/img/workshop-1.png" width="1697" height="1526" alt="Workshop board: UX skills mapping" loading="lazy" decoding="async"></div>
+            <figcaption class="label"><span data-scramble>Fig. 2</span> — Workshop board: UX skills mapping</figcaption>
+          </figure>
+          <figure class="plate" data-reveal="curtain">
+            <div class="plate__frame"><img src="../assets/img/workshop-2.png" width="1344" height="1416" alt="Workshop board: design process stages" loading="lazy" decoding="async"></div>
+            <figcaption class="label"><span data-scramble>Fig. 3</span> — Workshop board: design process stages</figcaption>
+          </figure>
+          <figure class="plate" data-reveal="curtain">
+            <div class="plate__frame"><img src="../assets/img/workshop-3.png" width="2048" height="1031" alt="Workshop board: exercises" loading="lazy" decoding="async"></div>
+            <figcaption class="label"><span data-scramble>Fig. 4</span> — Workshop board: exercises</figcaption>
+          </figure>
+          <figure class="plate" data-reveal="curtain">
+            <div class="plate__frame"><img src="../assets/img/workshop-4.png" width="1992" height="1378" alt="Workshop results" loading="lazy" decoding="async"></div>
+            <figcaption class="label"><span data-scramble>Fig. 5</span> — Workshop results</figcaption>
+          </figure>
+        </section>
 
-    <section class="about-section">
-      <div class="container">
-        <div class="panel">
-          <h2 class="t-h3">What I Can Do</h2>
-          <div class="prose">
-            <p><strong>End-to-End Design</strong>: Lead the entire product design process from concept to completion, ensuring seamless integration and user experience across the entire platform as I did in Notifications and integrations for Databook as well as the creation of the ecosystem at Billups.</p>
-            <p><strong>Problem-solving</strong>: Simplify complex issues by dividing large problems into smaller, more manageable components.</p>
-            <p><strong>User Research</strong>: Conduct user research to uncover deep insights into user needs and behaviors. Transform these insights into engaging design solutions that both delight users and meet business goals.</p>
-            <p><strong>UX Strategy</strong>: Own and drive the design strategy and optimization of processes in the production lifecycle including  balancing business and user needs, forecasting, planning, scoping, design reviews, early testing and delivery.</p>
-            <p><strong>Cross-functional Collaboration</strong>: Work closely with product managers, engineers, and other stakeholders to ensure design alignment with business objectives and technical feasibility. When Billups acquired a team in Russia, I proactively approached the team with documentation and suggesting process improvements.</p>
-            <p><strong>UI</strong>: Experienced UI Designer specializing in user-centered design, interaction design, and responsive design for desktop and mobile applications. Skilled at creating visually appealing and intuitive interfaces. Proficient in Figma for prototyping and user testing.</p>
-            <p><strong>Design Systems</strong>: Developed and maintained Billups design systems to ensure consistency and efficiency across all product lines.</p>
-            <p><strong>Mentorship</strong>: Provide guidance and mentorship to junior designers, fostering a collaborative and growth-oriented design team environment. I have experience of conducting the UX skills workshop for over 30 designers.</p>
+        <section class="chapter" id="what-i-can-do">
+          <header class="chapter__head">
+            <hr class="rule" data-reveal="rule">
+            <span class="label chapter__no" data-scramble>05</span>
+            <h2 data-reveal="lines">What I Can Do</h2>
+          </header>
+          <dl class="defs">
+            <div data-reveal="fade"><dt>End-to-End Design</dt><dd>Lead the entire product design process from concept to completion, ensuring seamless integration and user experience across the entire platform as I did in Notifications and integrations for Databook as well as the creation of the ecosystem at Billups.</dd></div>
+            <div data-reveal="fade"><dt>Problem-solving</dt><dd>Simplify complex issues by dividing large problems into smaller, more manageable components.</dd></div>
+            <div data-reveal="fade"><dt>User Research</dt><dd>Conduct user research to uncover deep insights into user needs and behaviors. Transform these insights into engaging design solutions that both delight users and meet business goals.</dd></div>
+            <div data-reveal="fade"><dt>UX Strategy</dt><dd>Own and drive the design strategy and optimization of processes in the production lifecycle including balancing business and user needs, forecasting, planning, scoping, design reviews, early testing and delivery.</dd></div>
+            <div data-reveal="fade"><dt>Cross-functional Collaboration</dt><dd>Work closely with product managers, engineers, and other stakeholders to ensure design alignment with business objectives and technical feasibility. When Billups acquired a team in Russia, I proactively approached the team with documentation and suggesting process improvements.</dd></div>
+            <div data-reveal="fade"><dt>UI</dt><dd>Experienced UI Designer specializing in user-centered design, interaction design, and responsive design for desktop and mobile applications. Skilled at creating visually appealing and intuitive interfaces. Proficient in Figma for prototyping and user testing.</dd></div>
+            <div data-reveal="fade"><dt>Design Systems</dt><dd>Developed and maintained Billups design systems to ensure consistency and efficiency across all product lines.</dd></div>
+            <div data-reveal="fade"><dt>Mentorship</dt><dd>Provide guidance and mentorship to junior designers, fostering a collaborative and growth-oriented design team environment. I have experience of conducting the UX skills workshop for over 30 designers.</dd></div>
+          </dl>
+        </section>
+
+        <section class="chapter" id="more">
+          <header class="chapter__head">
+            <hr class="rule" data-reveal="rule">
+            <span class="label chapter__no" data-scramble>06</span>
+            <h2 data-reveal="lines">More about me</h2>
+          </header>
+          <dl class="defs">
+            <div data-reveal="fade"><dt>Experience</dt><dd>Strategic UX Product Designer with 7+ years of experience solving complex B2B SaaS challenges through systems thinking, critical thinking, creative problem-solving, user-centric design and active listening for small, and medium-sized startups.</dd></div>
+            <div data-reveal="fade"><dt>Owner</dt><dd>Self-driven and self-motivated to work through any challenges by leading product optimization to deliver scalable solutions that streamline user processes.</dd></div>
+            <div data-reveal="fade"><dt>Collaborator — Giver</dt><dd>Actively contribute to the team’s success by offering support, insights, and ideas. Empathetic and positive.</dd></div>
+            <div data-reveal="fade"><dt>Customer Focused</dt><dd>Deep empathy for users and a passion for creating intuitive, impactful designs.</dd></div>
+            <div data-reveal="fade"><dt>Agile</dt><dd>Can balance elegant and scrappy solutions based on user and business needs. Works well during ambiguity, leveraging system and design thinking.</dd></div>
+            <div data-reveal="fade"><dt>Management</dt><dd>Understands creative processes and project management best practices. Maintains workflows, reviews, and schedules across multiple partners and departments.</dd></div>
+            <div data-reveal="fade"><dt>Orchestrator</dt><dd>Understand the art of prioritization and can break apart large projects into meaningful, smaller pieces. Know how to organize information quickly, and have excellent documentation, organizational, time management and presentation skills.</dd></div>
+            <div data-reveal="fade"><dt>Storyteller</dt><dd>Can effectively convey design concepts and rationale to various stakeholders. Good at explaining complex things in simple terms.</dd></div>
+            <div data-reveal="fade"><dt>Team Player</dt><dd>Has strong partnership experience with product management and engineering in the problem space as well as collaborating with other designers in the solution space. Can fluently speak to business, product and technical needs.</dd></div>
+            <div data-reveal="fade"><dt>Interpersonal</dt><dd>Has excellent interpersonal skills and can establish trust, credibility, and influence through exceptional work.</dd></div>
+            <div data-reveal="fade"><dt>Technical Proficiency</dt><dd>Proficient in design tools like Figma and Miro. Familiarity with HTML and CSS.</dd></div>
+            <div data-reveal="fade"><dt>Innovative Mindset</dt><dd>Excited to explore new technologies, like AI, to enhance product design and user experience.</dd></div>
+            <div data-reveal="fade"><dt>Personal Growth</dt><dd>Prioritizes personal growth, is open-minded to change, and speaks fluent English and Spanish.</dd></div>
+          </dl>
+        </section>
+
+        <section class="chapter" id="experience">
+          <header class="chapter__head">
+            <hr class="rule" data-reveal="rule">
+            <span class="label chapter__no" data-scramble>07</span>
+            <h2 data-reveal="lines">Work experiences</h2>
+          </header>
+          <table class="ledger">
+          <thead>
+            <tr class="label"><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Industry</th><th scope="col" class="num">Years</th></tr>
+          </thead>
+          <tbody>
+            <tr data-reveal="fade">
+              <th scope="row"><a href="../work/theia/" aria-label="Theia case study"><img class="logo" src="../assets/img/logo-theia.png" width="380" height="84" alt="Theia" loading="lazy"></a></th>
+              <td class="ledger__role">Founder Product Designer (Contract)</td>
+              <td class="ledger__ind">Health Tech</td>
+              <td class="num">2025</td>
+            </tr>
+            <tr data-reveal="fade">
+              <th scope="row"><a href="../work/databook/" aria-label="Databook case study"><img class="logo" src="../assets/img/logo-databook.png" width="388" height="82" alt="Databook" loading="lazy"></a></th>
+              <td class="ledger__role">Senior UX Product Designer</td>
+              <td class="ledger__ind">Insight Sales</td>
+              <td class="num">2023 – 2024</td>
+            </tr>
+            <tr data-reveal="fade">
+              <th scope="row"><a href="../work/billups/" aria-label="Billups case study"><img class="logo" src="../assets/img/logo-billups.png" width="560" height="166" alt="Billups" loading="lazy"></a></th>
+              <td class="ledger__role">Senior UX Product Designer</td>
+              <td class="ledger__ind">Out Of Home Marketing (OOH)</td>
+              <td class="num">2019 – 2022</td>
+            </tr>
+            <tr data-reveal="fade">
+              <th scope="row"><a href="../work/vacasa/" aria-label="Vacasa case study"><img class="logo" src="../assets/img/logo-vacasa.png" width="410" height="100" alt="Vacasa" loading="lazy"></a></th>
+              <td class="ledger__role">Senior UX Product Designer</td>
+              <td class="ledger__ind">Real Estate</td>
+              <td class="num">2018 – 2019</td>
+            </tr>
+          </tbody>
+        </table>
+        </section>
+
+        <section class="chapter" id="stacks">
+          <header class="chapter__head">
+            <hr class="rule" data-reveal="rule">
+            <span class="label chapter__no" data-scramble>08</span>
+            <h2 data-reveal="lines">My stacks</h2>
+          </header>
+          <dl class="stack">
+          <div class="stack__item" data-reveal="fade" style="--d:0s">
+            <dt><span class="label" aria-hidden="true">01</span>Figma</dt>
+            <dd>Super power tool for mapping flows, wireframes, prototypes, and testing.</dd>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="about-section">
-      <div class="container">
-        <div class="panel">
-          <h2 class="t-h3">More about me</h2>
-          <div class="prose">
-            <p><strong>Experience</strong>: Strategic UX Product Designer with 7+ years of experience solving complex B2B SaaS challenges through systems thinking, critical thinking, creative problem-solving, user-centric design and active listening for small, and medium-sized startups.</p>
-            <p><strong>Owner</strong>: Self-driven and self-motivated to work through any challenges by leading product optimization to deliver scalable solutions that streamline user processes.</p>
-            <p><strong>Collaborator - Giver</strong>: Actively contribute to the team's success by offering support, insights, and ideas. Empathetic and positive.</p>
-            <p><strong>Customer Focused</strong>: Deep empathy for users and a passion for creating intuitive, impactful designs.</p>
-            <p><strong>Agile</strong>: Can balance elegant and scrappy solutions based on user and business needs. Works well during ambiguity, leveraging system and design thinking.</p>
-            <p><strong>Management</strong>: Understands creative processes and project management best practices. Maintains workflows, reviews, and schedules across multiple partners and departments.</p>
-            <p><strong>Orchestrator</strong>: Understand the art of prioritization and can break apart large projects into meaningful, smaller pieces. Know how to organize information quickly, and have excellent documentation, organizational, time management and presentation skills.</p>
-            <p><strong>Storyteller</strong>: Can effectively convey design concepts and rationale to various stakeholders. Good at explaining complex things in simple terms.</p>
-            <p><strong>Team Player</strong>: Has strong partnership experience with product management and engineering in the problem space as well as collaborating with other designers in the solution space. Can fluently speak to business, product and technical needs.</p>
-            <p><strong>Interpersonal</strong>: Has excellent interpersonal skills and can establish trust, credibility, and influence through exceptional work.</p>
-            <p><strong>Technical Proficiency</strong>: Proficient in design tools like Figma and Miro. Familiarity with HTML and CSS.</p>
-            <p><strong>Innovative Mindset</strong>: Excited to explore new technologies, like AI, to enhance product design and user experience.</p>
-            <p><strong>Personal Growth</strong>: Prioritizes personal growth, is open-minded to change, and speaks fluent English and Spanish.</p>
+          <div class="stack__item" data-reveal="fade" style="--d:0.08s">
+            <dt><span class="label" aria-hidden="true">02</span>AI Tools</dt>
+            <dd>Chat GPT, Claude, Cursor with Figma MCP, Gemini to research, create reports and build realistic prototypes.</dd>
           </div>
+          <div class="stack__item" data-reveal="fade" style="--d:0s">
+            <dt><span class="label" aria-hidden="true">03</span>Framer</dt>
+            <dd>Great tool to create landing pages for marketing.</dd>
+          </div>
+          <div class="stack__item" data-reveal="fade" style="--d:0.08s">
+            <dt><span class="label" aria-hidden="true">04</span>Clickup</dt>
+            <dd>Manage initiatives and documention as a source of truth for the team.</dd>
+          </div>
+          <div class="stack__item" data-reveal="fade" style="--d:0s">
+            <dt><span class="label" aria-hidden="true">05</span>Miro</dt>
+            <dd>The easiest way to maps ideas and document research.</dd>
+          </div>
+          <div class="stack__item" data-reveal="fade" style="--d:0.08s">
+            <dt><span class="label" aria-hidden="true">06</span>Slack</dt>
+            <dd>Share communication with the team and ad-hoc meetings.</dd>
+          </div>
+        </dl>
+        </section>
+
         </div>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <h2 class="t-h2">Work experiences</h2>
-        <ul class="xp-list">
-          <li class="xp">
-            <div class="xp__logo"><img src="../assets/img/logo-theia.png" width="380" height="84" alt="Theia" loading="lazy"></div>
-            <p class="xp__role t-h5"><span>Founder Product Designer (Contract)</span></p>
-            <p class="xp__meta"><span>Health Tech</span><span>2025</span></p>
-          </li>
-          <li class="xp">
-            <div class="xp__logo"><img src="../assets/img/logo-databook.png" width="388" height="82" alt="Databook" loading="lazy"></div>
-            <p class="xp__role t-h5"><span>Senior UX Product Designer</span></p>
-            <p class="xp__meta"><span>Insight Sales</span><span>2023 – 2024</span></p>
-          </li>
-          <li class="xp">
-            <div class="xp__logo"><img src="../assets/img/logo-billups.png" width="560" height="166" alt="Billups" loading="lazy"></div>
-            <p class="xp__role t-h5"><span>Senior UX Product Designer</span></p>
-            <p class="xp__meta"><span><span class="not-tablet">Out Of Home Marketing </span>(OOH)</span><span>2019 - 2022</span></p>
-          </li>
-          <li class="xp">
-            <div class="xp__logo"><img src="../assets/img/logo-vacasa.png" width="410" height="100" alt="Vacasa" loading="lazy"></div>
-            <p class="xp__role t-h5"><span>Senior UX Product Designer</span></p>
-            <p class="xp__meta"><span>Real Estate</span><span>2018 - 2019</span></p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2 class="t-h2">My stacks</h2>
-        <ul class="stack-grid">
-          <li class="stack">
-            <img src="../assets/img/tool-figma.png" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">Figma</h3>
-              <p>Super power tool for mapping flows, wireframes, prototypes, and testing.</p>
-            </div>
-          </li>
-          <li class="stack">
-            <img src="../assets/img/tool-ai.png" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">AI Tools</h3>
-              <p>Chat GPT, Claude, Cursor with Figma MCP, Gemini to research, create reports and build realistic prototypes.</p>
-            </div>
-          </li>
-          <li class="stack">
-            <img src="../assets/img/tool-framer.png" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">Framer</h3>
-              <p>Great tool to create landing pages for marketing. Made this site in Framer.</p>
-            </div>
-          </li>
-          <li class="stack">
-            <img src="../assets/img/tool-clickup.jpeg" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">Clickup</h3>
-              <p>Manage initiatives and documention as a source of truth for the team.</p>
-            </div>
-          </li>
-          <li class="stack">
-            <img src="../assets/img/tool-miro.png" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">Miro</h3>
-              <p>The easiest way to maps ideas and document research.</p>
-            </div>
-          </li>
-          <li class="stack">
-            <img src="../assets/img/tool-slack.png" width="56" height="56" alt="" loading="lazy">
-            <div>
-              <h3 class="t-h5">Slack</h3>
-              <p>Share communication with the team and ad-hoc meetings.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
+    </article>
   </main>
 
-  <!-- ===== Footer (same on every page) ===== -->
-  <div class="band"><img src="../assets/img/footer-gradient.png" alt="" loading="lazy"></div>
-  <footer class="footer">
-    <img class="footer__noise" src="../assets/img/noise.webp" alt="" loading="lazy">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__cta">
-          <p class="t-h3"><span class="muted">Book a call, </span>or text me on linkedIn</p>
-          <div class="footer__buttons">
-            <a class="btn btn--light" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener">Book a Call</a>
-            <a class="btn btn--dark" href="https://linkedin.com/in/offonoll/" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>LinkedIn</a>
-          </div>
-        </div>
-        <nav class="footer__nav" aria-label="Footer">
+  <footer class="site-foot">
+    <div class="wrap">
+      <hr class="rule rule--ink" data-reveal="rule">
+      <div class="foot-cta">
+        <p class="label">Correspondence</p>
+        <p class="foot-cta__line" data-reveal="lines"><span class="dim">Book a call,</span> or text me on LinkedIn</p>
+        <p class="foot-cta__links" data-reveal="fade">
+          <a class="br" href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener"><span>Book a Call</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+          <a class="br" href="https://www.linkedin.com/in/offonoll/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="br__arrow" aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+      <hr class="rule" data-reveal="rule">
+      <div class="foot-cols">
+        <nav aria-label="Footer">
+          <p class="label">Index</p>
           <ul>
             <li><a href="../">Home</a></li>
-            <li><a href="../works/">Works</a></li>
+            <li><a href="../#work">Work</a></li>
             <li><a href="../about/">About</a></li>
             <li><a href="../contact/">Contact</a></li>
           </ul>
         </nav>
+        <div>
+          <p class="label">Case studies</p>
+          <ul>
+            <li><a href="../work/theia/">Theia</a></li>
+            <li><a href="../work/databook/">Databook</a></li>
+            <li><a href="../work/billups/">Billups</a></li>
+            <li><a href="../work/vacasa/">Vacasa</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Elsewhere</p>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/offonoll/" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://drive.google.com/open?id=1pYPnJaDUFcXSYhq6LTw6lWmLsffwWaNq&amp;usp=drive_fs" target="_blank" rel="noopener">Résumé, PDF <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://calendly.com/offonoll/30min" target="_blank" rel="noopener">Book a Call <span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="foot-cols__colophon">
+          <p class="label">Colophon</p>
+          <p>Set in Instrument Serif, Newsreader, Geist and Geist Mono. Originally from Barcelona, Spain, and now based in Austin, TX, USA.</p>
+        </div>
       </div>
-      <div class="footer__credit">
-        <p>© 2026 All right reserved</p>
-        <div><p>Created by Oscar Font</p><p>Made in Framer</p></div>
+      <hr class="rule" data-reveal="rule">
+      <div class="foot-folio label">
+        <span>© 2026 Oscar Font</span>
+        <span class="foot-folio__mid">About — p. 06 / 07</span>
+        <a href="#top" data-top>Back to top ↑</a>
       </div>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../js/main.js" defer></script>
 </body>
 </html>

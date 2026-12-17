@@ -1,23 +1,40 @@
 # Oscar Font — Portfolio
 
-Static rebuild of the portfolio that used to live on Framer. Plain HTML, CSS and a little vanilla JavaScript — no build step, no dependencies.
+Static portfolio site: plain HTML, CSS and vanilla JavaScript, no dependencies. The pages are written by one small generator script so the navigation, footer and case-study layout stay identical everywhere.
 
 ## Structure
 
 ```
+build.mjs                  Generator: all page text and layout. Writes the HTML files below.
 index.html                 Home
-works/index.html           All works
-works/<project>/index.html Case studies (theia, databook, billups, vacasa)
+work/<project>/index.html  Case studies (theia, databook, billups, vacasa)
 about/index.html           About
 contact/index.html         Contact form
-assets/css/style.css       All styles (design tokens at the top)
-assets/js/main.js          Mobile menu, audio player, contact form
-assets/img|fonts|audio     Images, self-hosted fonts, podcast audio
+css/style.css              All styles (colour and type tokens at the top, light and dark themes)
+js/main.js                 Line field, "Ask the portfolio" demo, theme switch, reveals, menu, audio, form
+assets/img|audio           Images and podcast audio
+works/…                    Old addresses; each forwards to the matching page under work/
 ```
 
-Breakpoints match the original: desktop ≥ 1200px, tablet 810–1199px, phone ≤ 809px.
+Fonts (Instrument Serif, Newsreader, Geist, Geist Mono) load from Google Fonts.
 
-The navigation and footer are repeated in each HTML file, so a change to either has to be made in all eight pages.
+## Changing content
+
+Edit the text in `build.mjs`, then regenerate the pages:
+
+```bash
+node build.mjs
+```
+
+Do not edit the generated HTML files by hand; the next run overwrites them. `css/style.css` and `js/main.js` are edited directly.
+
+Unfinished pages are kept out of the repository in `drafts.local.mjs`. To preview them locally:
+
+```bash
+node build.mjs --drafts
+```
+
+Run `node build.mjs` again before committing so the drafts are left out.
 
 ## Preview locally
 
