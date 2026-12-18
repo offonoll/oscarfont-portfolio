@@ -244,7 +244,61 @@ const PRE_WORKS = [
   },
 ].map((w) => ({ ...w, era: 'pre' }));
 
-const WORKS = [...AI_WORKS, ...PRE_WORKS];
+/* Published current-AI era pages. Company, product and client names are withheld. */
+const PUB_AI_WORKS = [
+  {
+    era: 'ai',
+    slug: 'undisclosed', name: 'Undisclosed', category: 'Current employer', title: 'Engineering software for safety-critical industries', year: '2026 – Now',
+    thumb: { file: 'plate-undisclosed.svg', w: 1440, h: 900 }, thumbAlt: 'Abstract wireframe with redacted bars',
+    blurb: 'Infrastructure software for engineering teams in aerospace, defense and other safety-critical industries. It connects the tools and data they already use into one traceable record, so proving a design is sound takes far less time.',
+    meta: [['Role', 'Principal Product Designer'], ['Date', 'April 2026 – Present'], ['Industry', 'Aerospace and defense — B2B engineering software']],
+    contactLabel: 'Contact me',
+    note: 'Company, product and client names are withheld on this page. Images are abstract diagrams, not product screens.',
+    body: [
+      { h: 'Context', p: [
+        'The company builds enterprise software for organisations that design, build and operate complex, safety-critical systems: aircraft, spacecraft, ships, energy and transport.',
+        'Their engineering work is spread across many specialised tools, suppliers and secure environments. Checking that a design still meets its requirements can take months, because the evidence sits in different places and has to be gathered by hand.',
+        'The platform connects those tools and their data without replacing them. Requirements, models, simulations and test results become linked and versioned, so a team can see what changed, trace a decision back to its source, and show compliance much sooner. It runs inside the customer’s own environment, including restricted ones.',
+        'That record is also what makes AI usable in this kind of engineering: when an AI system does part of the work, what it did can be traced and checked.',
+      ] },
+      { h: 'My role', p: [
+        'I joined in April 2026 as Principal Product Designer.',
+      ], points: [
+        ['Product strategy:', 'I help decide what gets built and why, working with product and engineering leadership.'],
+        ['End-to-end design:', 'I take core areas of the product from research and flows through to interaction and visual design.'],
+        ['Design system:', 'I am building a new design system so the product looks and behaves the same everywhere.'],
+        ['AI features:', 'I design how AI works inside the product, and how people review what it did.'],
+      ] },
+      { h: 'How AI is part of the work', points: [
+        ['In the product:', 'AI features are part of what I design. The hard part is trust: an engineer has to see what the AI did and be able to check it.'],
+        ['To prototype:', 'I build working prototypes with AI coding tools instead of static mockups, so ideas are tested as real software.'],
+        ['For research:', 'I use AI to work through research notes, feedback and documentation faster.'],
+        ['To ship code:', 'I contribute front-end code to the product with AI help, which shortens the path from design to release.'],
+      ] },
+      { h: 'What I have worked on', p: [
+        'The work started in April 2026 and continues. These are the areas I have designed so far.',
+      ], points: [
+        ['Version control:', 'a git-style experience for engineering data, so teams can see what changed and when.'],
+        ['AI features:', 'AI built into the product.'],
+        ['Systems and engineering visualization:', 'ways to see complex systems and how their parts relate.'],
+        ['Design system:', 'a new shared set of components and standards.'],
+        ['Internal tools:', 'apps the company’s own teams use.'],
+        ['Admin settings:', 'how an organisation configures and controls the platform.'],
+        ['Ontology:', 'how the platform’s data is defined and related.'],
+      ], figs: [
+        { file: 'plate-area-version.svg', w: 1440, h: 900, cap: 'Version control', alt: 'Abstract diagram of a main line of versions with a branch that splits off and merges back' },
+        { file: 'plate-area-ai.svg', w: 1440, h: 900, cap: 'AI features', alt: 'Abstract diagram of a request box leading to three checked steps', half: true },
+        { file: 'plate-area-systems.svg', w: 1440, h: 900, cap: 'Systems and engineering visualization', alt: 'Abstract block diagram of a system broken into parts', half: true },
+        { file: 'plate-area-system.svg', w: 1440, h: 900, cap: 'Design system', alt: 'Abstract sheet of colour swatches, buttons, switches and a type scale', half: true },
+        { file: 'plate-area-tools.svg', w: 1440, h: 900, cap: 'Internal tools', alt: 'Abstract dashboard with a bar chart and a table', half: true },
+        { file: 'plate-area-admin.svg', w: 1440, h: 900, cap: 'Admin settings', alt: 'Abstract settings list with switches and menus', half: true },
+        { file: 'plate-area-ontology.svg', w: 1440, h: 900, cap: 'Ontology', alt: 'Abstract graph of linked circles around one central circle', half: true },
+      ] },
+    ],
+  },
+];
+
+const WORKS = [...PUB_AI_WORKS, ...AI_WORKS, ...PRE_WORKS];
 const PAGES = pad2Late(WORKS.length + 3);
 
 const EXPERIENCE = [
@@ -589,7 +643,7 @@ ${EXPERIENCE.map((e) => `                <li data-item><span class="label num">$
 
       <div class="work__body">
         <ol class="work-list">
-${WORKS.map((w, i) => `${i === 0 || WORKS[i - 1].era !== w.era ? `          <li class="work-era label"><span class="work-era__dot" aria-hidden="true"></span><h3>${ERAS[w.era]}</h3><span>${WORKS.filter((x) => x.era === w.era).length} ${w.era === 'ai' ? 'pages, in progress' : 'case studies, 2018 — 2025'}</span></li>
+${WORKS.map((w, i) => `${i === 0 || WORKS[i - 1].era !== w.era ? `          <li class="work-era label"><span class="work-era__dot" aria-hidden="true"></span><h3>${ERAS[w.era]}</h3><span>${WORKS.filter((x) => x.era === w.era).length} ${w.era === 'ai' ? (WORKS.some((x) => x.draft) ? 'pages, in progress' : (WORKS.filter((x) => x.era === 'ai').length === 1 ? 'case study, 2026 — now' : 'case studies, 2026 — now')) : 'case studies, 2018 — 2025'}</span></li>
 ` : ''}          <li class="work-item${w.draft ? ' work-item--draft' : ''}" data-caption="${w.name}, ${w.title}">
             <a class="work-row" href="work/${w.slug}/">
               <span class="work-row__no label" aria-hidden="true">${pad2(i + 1)}</span>
@@ -711,15 +765,17 @@ ${list.map(([t, d]) => `              <li data-reveal="fade"><strong>${t}</stron
     for (let i = 0; i < total; i++) {
       const im = s.figs[i];
       const part = total > 1 ? `, ${i + 1} of ${total}` : '';
-      const alt = `${s.h}${total > 1 ? ` — ${i + 1}` : ''}`;
-      const tall = (x) => x && x.h / x.w > 1.5;
-      if (tall(im) && tall(s.figs[i + 1])) {
-        const a = plate(root, im, alt, `${s.h}${part}`, fig++);
-        const b = plate(root, s.figs[i + 1], `${s.h} — ${i + 2}`, `${s.h}, ${i + 2} of ${total}`, fig++);
+      const alt = im.alt || `${s.h}${total > 1 ? ` — ${i + 1}` : ''}`;
+      /* Two plates share a row when both are tall, or when both ask for it with `half`. */
+      const tall = (x) => x && (x.half || x.h / x.w > 1.5);
+      const nx = s.figs[i + 1];
+      if (tall(im) && tall(nx) && !!im.half === !!nx.half) {
+        const a = plate(root, im, alt, im.cap || `${s.h}${part}`, fig++);
+        const b = plate(root, nx, nx.alt || `${s.h} — ${i + 2}`, nx.cap || `${s.h}, ${i + 2} of ${total}`, fig++);
         out.push(`<div class="plates-2">\n          ${a}\n          ${b}\n          </div>`);
         i++;
       } else {
-        out.push(plate(root, im, alt, `${s.h}${part}`, fig++));
+        out.push(plate(root, im, alt, im.cap || `${s.h}${part}`, fig++));
       }
     }
     return out.join('\n          ');
