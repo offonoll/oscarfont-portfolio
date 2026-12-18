@@ -168,6 +168,24 @@ em { font-style: italic; }
   box-shadow: inset 0 0 0 1px var(--hair);
 }
 
+/* Registration marks: a small "+" on each corner of an image frame */
+.regs { position: relative; display: block; }
+.reg {
+  position: absolute; width: 13px; height: 13px; pointer-events: none; z-index: 4;
+  color: var(--accent);
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  transition: transform .8s var(--ease) .35s;
+}
+.reg--tl { left: -7px; top: -7px; }
+.reg--tr { right: -7px; top: -7px; }
+.reg--bl { left: -7px; bottom: -7px; }
+.reg--br { right: -7px; bottom: -7px; }
+.js [data-reveal]:not(.is-in) .reg { transform: scale(0) rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { .js .reg { transform: none !important; transition: none; } }
+@media print { .reg { display: none; } }
+
 /* Company logos, printed in one ink */
 .logo { height: 22px; width: auto; filter: var(--logo-filter); opacity: .88; }
 
@@ -1125,6 +1143,15 @@ html:not(.js) .theme-toggle { display: none; }
 .intro__portrait .plate__frame { aspect-ratio: 5 / 6; overflow: hidden; }
 .intro__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .intro__portrait figcaption { margin-top: .6rem; }
+/* The profile portrait as an ID card: bordered mount, black-and-white photo, name plate */
+.idcard { position: relative; border: 1px solid var(--ink); background: var(--mat); padding: 12px; }
+.idcard .idcard__photo { box-shadow: none; }
+.idcard__photo img { filter: grayscale(1) contrast(1.05); transition: filter .6s, transform 1.2s var(--ease); }
+.idcard figcaption { display: grid; gap: 6px; margin-top: 0; padding: 14px 2px 4px; }
+.idcard figcaption strong {
+  font: 800 clamp(1.5rem, 2.4vw, 1.875rem)/1 var(--sans); letter-spacing: -.03em; text-transform: uppercase; color: var(--ink);
+}
+@media (hover: hover) { .idcard:hover .idcard__photo img { filter: none; transform: scale(1.03); } }
 .intro__body { grid-column: 5 / 13; }
 .intro__body h2 {
   font-family: var(--display); font-size: clamp(2.6rem, 6vw, 6rem); line-height: .95; letter-spacing: -.02em;

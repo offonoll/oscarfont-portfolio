@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <!-- Marks the page as script-enabled before first paint (reveals are opt-in), flags the
        first visit of the session for the intro wipe, applies a saved light/dark choice, and restores everything if main.js never runs. -->
@@ -164,9 +164,13 @@
         </div>
       </header>
       <div class="intro__grid">
-        <figure class="intro__portrait" data-reveal="curtain">
-          <div class="plate__frame"><img src="assets/img/oscar-hero.png" width="600" height="600" alt="Portrait of Oscar Font"></div>
-          <figcaption class="label"><span data-scramble>Fig. 0</span> — Oscar Font</figcaption>
+        <figure class="intro__portrait idcard" data-reveal="curtain"><i class="reg reg--tl"></i><i class="reg reg--tr"></i><i class="reg reg--bl"></i><i class="reg reg--br"></i>
+          <div class="plate__frame idcard__photo"><img src="assets/img/oscar-hero.png" width="600" height="600" alt="Portrait of Oscar Font"></div>
+          <figcaption>
+            <span class="label">[ Operator ]</span>
+            <strong>Oscar Font</strong>
+            <span class="label">Barcelona → Austin, TX</span>
+          </figcaption>
         </figure>
         <div class="intro__body">
           <h2 id="profile-title" data-reveal="lines">Principal Product Designer.</h2>
@@ -274,12 +278,12 @@
 
         <!-- Desktop only: one docked plate that trails the pointer and swaps with the hovered row. -->
         <div class="work-stage" aria-hidden="true">
-          <div class="work-stage__frame">
+          <div class="regs"><i class="reg reg--tl"></i><i class="reg reg--tr"></i><i class="reg reg--bl"></i><i class="reg reg--br"></i><div class="work-stage__frame">
             <img class="is-active" src="assets/img/thumb-theia.png" width="756" height="491" alt="" loading="lazy" decoding="async">
             <img src="assets/img/thumb-databook.png" width="1440" height="900" alt="" loading="lazy" decoding="async">
             <img src="assets/img/thumb-billups.png" width="1440" height="902" alt="" loading="lazy" decoding="async">
             <img src="assets/img/thumb-vacasa.png" width="1440" height="935" alt="" loading="lazy" decoding="async">
-          </div>
+          </div></div>
           <p class="work-stage__cap label"><span class="work-stage__fig">Plate 01</span> — <span class="work-stage__name">Theia, New Platform 2.0</span></p>
         </div>
       </div>

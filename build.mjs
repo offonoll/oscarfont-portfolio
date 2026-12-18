@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 const BASE = dirname(fileURLToPath(import.meta.url));
 /* With --drafts the whole site is written to _draft/ (not committed), so the published pages are never touched. */
 const OUT = process.argv.includes('--drafts') ? join(BASE, '_draft') : BASE;
+/* Four small "+" registration marks, one on each corner of an image frame. */
+const REG = '<i class="reg reg--tl"></i><i class="reg reg--tr"></i><i class="reg reg--bl"></i><i class="reg reg--br"></i>';
 if (OUT !== BASE) {
   mkdirSync(OUT, { recursive: true });
   for (const d of ['css', 'js', 'assets']) if (!existsSync(join(OUT, d))) symlinkSync(join('..', d), join(OUT, d));
@@ -286,7 +288,7 @@ function head(root, pageTitle, description) {
   <link rel="icon" type="image/png" href="${A}favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${root}css/style.css">
   <!-- Marks the page as script-enabled before first paint (reveals are opt-in), flags the
        first visit of the session for the intro wipe, applies a saved light/dark choice, and restores everything if main.js never runs. -->
@@ -441,7 +443,7 @@ function plate(root, im, alt, caption, figNo, extraClass = '') {
   const ratio = im.h / im.w;
   const cls = ratio > 2.4 ? ' plate--xtall' : ratio > 1.3 ? ' plate--tall' : '';
   return `<figure class="plate${cls}${extraClass}" data-reveal="curtain">
-            <div class="plate__frame"><img src="${root}assets/img/${im.file}" width="${im.w}" height="${im.h}" alt="${alt}" loading="lazy" decoding="async"></div>
+            <div class="regs">${REG}<div class="plate__frame"><img src="${root}assets/img/${im.file}" width="${im.w}" height="${im.h}" alt="${alt}" loading="lazy" decoding="async"></div></div>
             <figcaption class="label"><span data-scramble>Fig. ${figNo}</span> — ${caption}</figcaption>
           </figure>`;
 }
@@ -549,9 +551,13 @@ ${EXPERIENCE.map((e) => `                <li data-item><span class="label num">$
     <section class="intro wrap" id="profile" aria-labelledby="profile-title">
       ${secHead('01', 'Profile', 'Barcelona → Austin, TX', 'p')}
       <div class="intro__grid">
-        <figure class="intro__portrait" data-reveal="curtain">
-          <div class="plate__frame"><img src="${A}oscar-hero.png" width="600" height="600" alt="Portrait of Oscar Font"></div>
-          <figcaption class="label"><span data-scramble>Fig. 0</span> — Oscar Font</figcaption>
+        <figure class="intro__portrait idcard" data-reveal="curtain">${REG}
+          <div class="plate__frame idcard__photo"><img src="${A}oscar-hero.png" width="600" height="600" alt="Portrait of Oscar Font"></div>
+          <figcaption>
+            <span class="label">[ Operator ]</span>
+            <strong>Oscar Font</strong>
+            <span class="label">Barcelona → Austin, TX</span>
+          </figcaption>
         </figure>
         <div class="intro__body">
           <h2 id="profile-title" data-reveal="lines">Principal Product Designer.</h2>
@@ -604,9 +610,9 @@ ${WORKS.map((w, i) => `${i === 0 || WORKS[i - 1].era !== w.era ? `          <li 
 
         <!-- Desktop only: one docked plate that trails the pointer and swaps with the hovered row. -->
         <div class="work-stage" aria-hidden="true">
-          <div class="work-stage__frame">
+          <div class="regs">${REG}<div class="work-stage__frame">
 ${WORKS.map((w, i) => `            <img${i === 0 ? ' class="is-active"' : ''} src="${src('', w.thumb)}" width="${w.thumb.w}" height="${w.thumb.h}" alt="" loading="lazy" decoding="async">`).join('\n')}
-          </div>
+          </div></div>
           <p class="work-stage__cap label"><span class="work-stage__fig">Plate 01</span> — <span class="work-stage__name">${WORKS[0].name}, ${WORKS[0].title}</span></p>
         </div>
       </div>
@@ -720,10 +726,10 @@ ${list.map(([t, d]) => `              <li data-reveal="fade"><strong>${t}</stron
   };
 
   const lead = `<figure class="plate plate--lead${w.thumb2 ? ' plate--duo' : ''}" data-reveal="curtain">
-        <div class="plate__frame">
+        <div class="regs">${REG}<div class="plate__frame">
           <img src="${src(root, w.thumb)}" width="${w.thumb.w}" height="${w.thumb.h}" alt="${w.thumbAlt}" fetchpriority="high">${w.thumb2 ? `
           <img class="plate__phone" src="${root}assets/img/${w.thumb2.file}" width="${w.thumb2.w}" height="${w.thumb2.h}" alt="${w.name} — mobile screenshot">` : ''}
-        </div>
+        </div></div>
         <figcaption class="label"><span data-scramble>Fig. ${fig++}</span> — ${w.name}, ${w.title}</figcaption>
       </figure>`;
 
@@ -912,7 +918,7 @@ ${chapters.map(([id, t], i) => `            <li><a href="#${id}"><span class="nu
           ${chapHead(1, 'About Me')}
           <div class="profile">
             <figure class="profile__portrait" data-reveal="curtain">
-              <div class="plate__frame"><img src="${A}img/oscar-about.png" width="600" height="600" alt="Portrait of Oscar Font" fetchpriority="high"></div>
+              <div class="regs">${REG}<div class="plate__frame"><img src="${A}img/oscar-about.png" width="600" height="600" alt="Portrait of Oscar Font" fetchpriority="high"></div></div>
               <figcaption class="label"><span data-scramble>Fig. 1</span> — Oscar Font</figcaption>
             </figure>
             <div class="profile__text">
@@ -1019,7 +1025,7 @@ ${header(root, 'contact')}
         <div class="contact__call">
           <p class="label"><span data-scramble>A</span> — By call</p>
           <figure class="contact__portrait" data-reveal="curtain">
-            <div class="plate__frame"><img src="${A}oscar-contact.png" width="600" height="600" alt="Oscar Font"></div>
+            <div class="regs">${REG}<div class="plate__frame"><img src="${A}oscar-contact.png" width="600" height="600" alt="Oscar Font"></div></div>
           </figure>
           <p class="contact__lede" data-reveal="fade">Prefer a quick chat? Let’s hop on a call and explore the best way to learn from each other.</p>
           <p class="label contact__dur" data-reveal="fade">Approximately 15–30 minutes</p>
