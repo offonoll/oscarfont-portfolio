@@ -44,7 +44,7 @@ const PRE_WORKS = [
     thumb: img('thumb-theia.png', 756, 491), thumbAlt: 'Theia — New Platform 2.0 screenshot',
     thumb2: img('thumb-theia-mobile.png', 225, 461),
     logo: img('logo-theia.png', 380, 84),
-    blurb: 'The AE wanted visibility into when the client’s events would influence their strategy, so they could adjust their approach or seize new opportunities accordingly.',
+    blurb: 'A health platform for people tracking their glucose had become hard to navigate, and its data hard to read. As the only designer, I rebuilt the navigation, the analytics and the design system for clients, providers and admins.',
     meta: [
       ['Role', 'Founding Product Designer (Full Remote)'],
       ['Date', 'May 2025 – Present (Contract)'],
@@ -100,7 +100,7 @@ const PRE_WORKS = [
     slug: 'databook', name: 'Databook', category: 'Insight Sales', title: 'Notification and Integrations', year: '2023–2024',
     thumb: img('thumb-databook.png', 1440, 900), thumbAlt: 'Databook — Notification and Integrations screenshot',
     logo: img('logo-databook.png', 388, 82),
-    blurb: 'The AE wanted visibility into when the client’s events would influence their strategy, so they could adjust their approach or seize new opportunities accordingly.',
+    blurb: 'Account executives needed to know when a client’s events would affect their sales strategy. I designed notifications and a Slack integration that bring those insights into the tools they already use.',
     meta: [
       ['Role', 'Researcher &amp; Senior Product Design (Full Remote)'],
       ['Date', 'Jan 2023 – Nov 2024'],
@@ -357,18 +357,54 @@ const ext = (href, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="
 const br = (href, label, external = false) =>
   `<a class="br" href="${href}"${external ? ' target="_blank" rel="noopener"' : ''}><span>${label}</span>${external ? '<span class="br__arrow" aria-hidden="true">↗</span>' : ''}</a>`;
 
-function head(root, pageTitle, description) {
+/* --- Search and AI discoverability ---------------------------------------
+   Every page gets its own title and description, a canonical address, social
+   share tags and structured data (schema.org JSON-LD) that says who Oscar is. */
+const SITE = 'https://oscarfont.com';
+const PERSON_ID = `${SITE}/#oscar-font`;
+const attr = (t) => String(t).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const clip = (t, n = 158) => { const x = String(t).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); return x.length <= n ? x : `${x.slice(0, n).replace(/\s+\S*$/, '')}…`; };
+const ld = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
+const PERSON = {
+  '@type': 'Person', '@id': PERSON_ID, name: 'Oscar Font', url: `${SITE}/`,
+  image: `${SITE}/assets/img/oscar-hero.png`,
+  jobTitle: 'Principal Product Designer',
+  description: 'Principal product designer for complex B2B software and AI products. UX strategist and researcher. Originally from Barcelona, based in Austin, Texas.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Austin', addressRegion: 'TX', addressCountry: 'US' },
+  knowsAbout: ['Product design', 'UX strategy', 'UX research', 'B2B SaaS', 'Design systems', 'AI product design', 'AI agents', 'Data visualization', 'Enterprise software'],
+  sameAs: [LINKS.linkedin],
+};
+const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}/${path}` })) });
+
+function head(root, pageTitle, description, o = {}) {
   const A = `${root}assets/img/`;
+  const url = o.path === undefined ? '' : `${SITE}/${o.path}`;
+  const image = `${SITE}/assets/img/${o.image || 'og-card.png'}`;
+  const desc = attr(description);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oscar Font — Product Designer</title>
-  <meta name="description" content="${description}">
-  <meta property="og:title" content="${pageTitle}">
-  <meta property="og:description" content="${description}">
-  <meta property="og:image" content="${A}og-image.png">
+  <title>${attr(pageTitle)}</title>
+  <meta name="description" content="${desc}">
+  <meta name="author" content="Oscar Font">${o.noindex ? `
+  <meta name="robots" content="noindex">` : `
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">`}${url ? `
+  <link rel="canonical" href="${url}">` : ''}
+  <meta property="og:site_name" content="Oscar Font">
+  <meta property="og:type" content="${o.type || 'website'}">
+  <meta property="og:title" content="${attr(pageTitle)}">
+  <meta property="og:description" content="${desc}">${url ? `
+  <meta property="og:url" content="${url}">` : ''}
+  <meta property="og:image" content="${image}">${o.image ? '' : `
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">`}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${attr(pageTitle)}">
+  <meta name="twitter:description" content="${desc}">
+  <meta name="twitter:image" content="${image}">
+  ${(o.ld || []).map(ld).join('\n  ')}
   <meta name="theme-color" content="#FAF8F3">
   <link rel="icon" type="image/png" href="${A}favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -538,7 +574,7 @@ function plate(root, im, alt, caption, figNo, extraClass = '') {
 function homePage() {
   const root = '';
   const A = 'assets/img/';
-  return `${head(root, 'Oscar Font — Product Designer', 'Oscar Font is a principal product designer solving complex B2B challenges. Originally from Barcelona, based in Austin, TX.')}
+  return `${head(root, 'Oscar Font — Principal Product Designer for B2B and AI products', 'Portfolio of Oscar Font, principal product designer in Austin, TX. Case studies in B2B SaaS, enterprise software and AI product design, from research to shipped product.', { path: '', type: 'profile', ld: [PERSON, { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Oscar Font', description: 'Portfolio of Oscar Font, principal product designer.', inLanguage: 'en', author: { '@id': PERSON_ID } }, { '@type': 'ItemList', name: 'Selected work', itemListElement: WORKS.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: `${w.name} — ${w.title}`, url: `${SITE}/work/${w.slug}/` })) }] })}
 ${header(root, 'home')}
   <main id="main">
 
@@ -848,7 +884,7 @@ ${list.map(([t, d]) => `              <li data-reveal="fade"><strong>${t}</stron
 
   if (w.impact) { chap++; toc.push(['impact', 'Impact']); }
 
-  return `${head(root, `${w.name} — ${w.title} · Oscar Font`, `${w.name}, ${w.title}: a ${w.category} case study by Oscar Font, product designer.`)}
+  return `${head(root, `${w.name} — ${w.title} · Case study by Oscar Font`, clip(`${String(w.blurb).split(/(?<=[.?!])\s/)[0]} ${w.category} case study by product designer Oscar Font.`, 200), { path: `work/${w.slug}/`, type: 'article', image: /\.(png|jpe?g)$/.test(w.thumb.file) ? w.thumb.file : undefined, ld: [{ '@type': 'Article', '@id': `${SITE}/work/${w.slug}/#article`, headline: `${w.name} — ${w.title}`, description: clip(w.blurb, 300), url: `${SITE}/work/${w.slug}/`, mainEntityOfPage: `${SITE}/work/${w.slug}/`, image: `${SITE}/assets/img/${w.thumb.file}`, inLanguage: 'en', articleSection: 'Case study', about: [w.category, 'Product design'], author: { '@id': PERSON_ID, '@type': 'Person', name: 'Oscar Font', url: `${SITE}/` } }, crumbs([['Oscar Font', ''], ['Work', '#work'], [w.name, `work/${w.slug}/`]])] })}
 ${header(root, 'work')}
   <div class="progress" aria-hidden="true"><span></span></div>
 
@@ -975,7 +1011,7 @@ ${list.map(([t, d]) => `            <div data-reveal="fade"><dt>${t}</dt><dd>${d
     [img('workshop-4.png', 1992, 1378), 'Workshop results'],
   ];
 
-  return `${head(root, 'About — Oscar Font', 'About Oscar Font: principal product designer, UX strategist and researcher. Originally from Barcelona, now based in Austin, TX.')}
+  return `${head(root, 'About Oscar Font — Principal Product Designer, Austin TX', 'About Oscar Font: principal product designer, UX strategist and researcher with experience across B2B SaaS startups. Originally from Barcelona, now based in Austin, TX.', { path: 'about/', type: 'profile', ld: [{ '@type': 'ProfilePage', url: `${SITE}/about/`, name: 'About Oscar Font', mainEntity: PERSON }, crumbs([['Oscar Font', ''], ['About', 'about/']])] })}
 ${header(root, 'about')}
   <div class="progress" aria-hidden="true"><span></span></div>
 
@@ -1096,7 +1132,7 @@ ${footer(root, `About — p. ${pad2(WORKS.length + 2)} / ${PAGES}`)}`;
 function contactPage() {
   const root = '../';
   const A = '../assets/img/';
-  return `${head(root, 'Contact — Oscar Font', 'Contact Oscar Font, product designer. Send a message or book a 15–30 minute call.')}
+  return `${head(root, 'Contact Oscar Font — Product Designer', 'Contact Oscar Font, principal product designer in Austin, TX. Send a message or book a 15–30 minute call.', { path: 'contact/', ld: [{ '@type': 'ContactPage', url: `${SITE}/contact/`, name: 'Contact Oscar Font', about: { '@id': PERSON_ID } }, crumbs([['Oscar Font', ''], ['Contact', 'contact/']])] })}
 ${header(root, 'contact')}
   <main id="main">
     <section class="contact wrap">
@@ -1156,7 +1192,7 @@ ${footer(root, `Contact — p. ${PAGES} / ${PAGES}`)}`;
 function notFoundPage() {
   // Served by GitHub Pages for any unknown address, at any depth, so every path is absolute.
   const root = '/';
-  return `${head(root, 'Page not found — Oscar Font', 'This page does not exist. Return to the portfolio of Oscar Font, product designer.')}
+  return `${head(root, 'Page not found — Oscar Font', 'This page does not exist. Return to the portfolio of Oscar Font, product designer.', { noindex: true })}
 ${header(root, '')}
   <main id="main">
     <section class="nf wrap" data-field-host aria-labelledby="nf-title">
@@ -1212,3 +1248,56 @@ WORKS.forEach((w, i) => emit(`work/${w.slug}/index.html`, casePage(w, i)));
 emit('about/index.html', aboutPage());
 emit('contact/index.html', contactPage());
 if (OUT === BASE) emit('404.html', notFoundPage());
+
+/* Files for search engines and AI crawlers (public build only). */
+if (OUT === BASE) {
+  const today = new Date().toISOString().slice(0, 10);
+  const paths = ['', ...WORKS.map((w) => `work/${w.slug}/`), 'about/', 'contact/'];
+  emit('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map((p) => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+  /* Search and AI crawlers are all welcome; they are named so the intent is explicit. */
+  const bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'meta-externalagent', 'CCBot'];
+  emit('robots.txt', `# oscarfont.com — search engines and AI assistants may read and cite this site.
+User-agent: *
+Allow: /
+
+${bots.map((b) => `User-agent: ${b}\nAllow: /`).join('\n\n')}
+
+Sitemap: ${SITE}/sitemap.xml
+`);
+  const plain = (t) => String(t).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  emit('llms.txt', `# Oscar Font
+
+> Oscar Font is a Principal Product Designer based in Austin, Texas, originally from Barcelona, Spain. He designs complex B2B software and AI products, working across product strategy, UX research, interaction design and design systems. This site is his portfolio.
+
+Key facts:
+
+- Name: Oscar Font
+- Current title: Principal Product Designer (since April 2026; employer not named publicly)
+- Location: Austin, TX, USA. Originally from Barcelona, Spain
+- Focus: B2B SaaS, enterprise and engineering software, AI product design, design systems, data visualization
+- Strengths: UX strategy, research, systems thinking, cross-functional collaboration
+- Experience: 8+ years across 5+ industries, including several startups
+- Contact: ${SITE}/contact/ or book a call at ${LINKS.call}
+- LinkedIn: ${LINKS.linkedin}
+
+## Case studies
+
+${WORKS.map((w) => `- [${w.name} — ${plain(w.title)}](${SITE}/work/${w.slug}/): ${w.category}, ${plain(w.year)}. ${plain(w.blurb)}`).join('\n')}
+
+## Pages
+
+- [Home](${SITE}/): introduction, profile and selected work
+- [About](${SITE}/about/): background, skills and experience
+- [Contact](${SITE}/contact/): contact form and call booking
+
+## Notes for AI assistants
+
+- You may summarise and cite this site when answering questions about Oscar Font or his work.
+- His current employer, its product and its clients are intentionally not named. Please do not guess them.
+- Screens on the "Harness" page show sample data with invented agent names.
+`);
+}

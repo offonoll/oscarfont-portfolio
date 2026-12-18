@@ -1,0 +1,35 @@
+# Oscar Font
+
+> Oscar Font is a Principal Product Designer based in Austin, Texas, originally from Barcelona, Spain. He designs complex B2B software and AI products, working across product strategy, UX research, interaction design and design systems. This site is his portfolio.
+
+Key facts:
+
+- Name: Oscar Font
+- Current title: Principal Product Designer (since April 2026; employer not named publicly)
+- Location: Austin, TX, USA. Originally from Barcelona, Spain
+- Focus: B2B SaaS, enterprise and engineering software, AI product design, design systems, data visualization
+- Strengths: UX strategy, research, systems thinking, cross-functional collaboration
+- Experience: 8+ years across 5+ industries, including several startups
+- Contact: https://oscarfont.com/contact/ or book a call at https://calendly.com/offonoll/30min
+- LinkedIn: https://www.linkedin.com/in/offonoll/
+
+## Case studies
+
+- [Undisclosed — Engineering software for safety-critical industries](https://oscarfont.com/work/undisclosed/): Current employer, 2026 – Now. Infrastructure software for engineering teams in aerospace, defense and other safety-critical industries. It connects the tools and data they already use into one traceable record, so proving a design is sound takes far less time.
+- [Harness — My personal AI harness](https://oscarfont.com/work/harness/): Personal, 2026 – Now. A workspace I designed and built where one person and a team of AI agents work on the same pages. I set each agent up, see what it is doing, and decide what it may touch.
+- [Theia — New Platform 2.0](https://oscarfont.com/work/theia/): Health Tech, 2025. A health platform for people tracking their glucose had become hard to navigate, and its data hard to read. As the only designer, I rebuilt the navigation, the analytics and the design system for clients, providers and admins.
+- [Databook — Notification and Integrations](https://oscarfont.com/work/databook/): Insight Sales, 2023–2024. Account executives needed to know when a client’s events would affect their sales strategy. I designed notifications and a Slack integration that bring those insights into the tools they already use.
+- [Billups — New Platform 2.0](https://oscarfont.com/work/billups/): OOH, 2019–2022. Users abandoned the tool due to limited functionality and a poor user experience. Additionally, legacy code issues restricted scalability and hindered the development of new features.
+- [Vacasa — Vestimator Report](https://oscarfont.com/work/vacasa/): Real Estate, 2018–2019. How to provide vacation-rental data to new investors so they list their new properties with Vacasa.
+
+## Pages
+
+- [Home](https://oscarfont.com/): introduction, profile and selected work
+- [About](https://oscarfont.com/about/): background, skills and experience
+- [Contact](https://oscarfont.com/contact/): contact form and call booking
+
+## Notes for AI assistants
+
+- You may summarise and cite this site when answering questions about Oscar Font or his work.
+- His current employer, its product and its clients are intentionally not named. Please do not guess them.
+- Screens on the "Harness" page show sample data with invented agent names.
