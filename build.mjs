@@ -451,7 +451,7 @@ function plate(root, im, alt, caption, figNo, extraClass = '') {
 function homePage() {
   const root = '';
   const A = 'assets/img/';
-  return `${head(root, 'Oscar Font — Product Designer', 'Oscar Font is a senior product designer solving complex B2B challenges. Originally from Barcelona, based in Austin, TX.')}
+  return `${head(root, 'Oscar Font — Product Designer', 'Oscar Font is a principal product designer solving complex B2B challenges. Originally from Barcelona, based in Austin, TX.')}
 ${header(root, 'home')}
   <main id="main">
 
@@ -461,7 +461,7 @@ ${header(root, 'home')}
       <div class="wrap">
       <div class="hero__meta label">
         <span><span data-scramble>Index</span> — Introduction</span>
-        <span class="hero__meta-mid">Senior Product Designer</span>
+        <span class="hero__meta-mid">Principal Product Designer</span>
         <span>Barcelona → Austin, TX</span>
       </div>
 
@@ -498,7 +498,7 @@ ${header(root, 'home')}
             <div class="ans">
               <p class="ans__src label" data-item>A. — Intro</p>
               <p class="ans__lead" data-stream>I’m Oscar! Product designer solving complex B2B challenges.</p>
-              <p class="ans__text" data-stream>Senior Product Designer. Seasoned and T-shaped designer with depth and breadth. Originally from Barcelona, Spain, and now based in Austin, TX, USA</p>
+              <p class="ans__text" data-stream>Principal Product Designer. Seasoned and T-shaped designer with depth and breadth. Originally from Barcelona, Spain, and now based in Austin, TX, USA</p>
               <ul class="ans__tags label">
                 <li data-item>UX strategist</li><li data-item>Researcher</li><li data-item>Critical thinking</li><li data-item>System thinking</li><li data-item>Cross-functional collaborator</li><li data-item>Empath listener</li>
               </ul>
@@ -554,7 +554,7 @@ ${EXPERIENCE.map((e) => `                <li data-item><span class="label num">$
           <figcaption class="label"><span data-scramble>Fig. 0</span> — Oscar Font</figcaption>
         </figure>
         <div class="intro__body">
-          <h2 id="profile-title" data-reveal="lines">Senior Product Designer.</h2>
+          <h2 id="profile-title" data-reveal="lines">Principal Product Designer.</h2>
           <ul class="traits">
             <li data-reveal="fade"><span class="label" aria-hidden="true">01</span>UX strategist, researcher, critical thinking, system thinking.</li>
             <li data-reveal="fade"><span class="label" aria-hidden="true">02</span>Cross-functional collaborator, empath listener.</li>
@@ -882,7 +882,7 @@ ${list.map(([t, d]) => `            <div data-reveal="fade"><dt>${t}</dt><dd>${d
     [img('workshop-4.png', 1992, 1378), 'Workshop results'],
   ];
 
-  return `${head(root, 'About — Oscar Font', 'About Oscar Font: senior product designer, UX strategist and researcher. Originally from Barcelona, now based in Austin, TX.')}
+  return `${head(root, 'About — Oscar Font', 'About Oscar Font: principal product designer, UX strategist and researcher. Originally from Barcelona, now based in Austin, TX.')}
 ${header(root, 'about')}
   <div class="progress" aria-hidden="true"><span></span></div>
 
@@ -917,7 +917,7 @@ ${chapters.map(([id, t], i) => `            <li><a href="#${id}"><span class="nu
             </figure>
             <div class="profile__text">
               <ul class="dash">
-                <li data-reveal="fade">Senior Product Designer.</li>
+                <li data-reveal="fade">Principal Product Designer.</li>
                 <li data-reveal="fade">UX strategist, researcher, critical thinking, system thinking.</li>
                 <li data-reveal="fade">Cross-functional collaborator, empath listener.</li>
                 <li data-reveal="fade">Solving complex B2B SaaS challenges.</li>
