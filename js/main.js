@@ -182,7 +182,7 @@
 
   /* ---- 4. Work stage (home) -----------------------------------------------
      On desktop with a fine pointer, a single plate sits beside the index. It
-     swaps to the hovered / focused project with a clip-path wipe and trails
+     swaps to the hovered / focused project behind a double curtain and trails
      the pointer with eased lag. Elsewhere the plates are shown inline (CSS). */
   function initWorkStage() {
     var body = $('.work__body');
@@ -201,14 +201,16 @@
 
     function show(i) {
       if (i === active) return;
-      var prev = imgs[active], next = imgs[i];
-      clearTimeout(prev._t);
+      var prev = imgs[active], next = imgs[i], frame = next.parentNode;
+      // double curtain: restart it on every swap, even mid-way through the last one
+      imgs.forEach(function (im) { clearTimeout(im._t); if (im !== prev) im.classList.remove('is-leaving'); });
       prev.classList.remove('is-active');
       prev.classList.add('is-leaving');
-      prev._t = setTimeout(function () { prev.classList.remove('is-leaving'); }, 800);
-      clearTimeout(next._t);
-      next.classList.remove('is-leaving');
+      prev._t = setTimeout(function () { prev.classList.remove('is-leaving'); }, 500);
       next.classList.add('is-active');
+      frame.classList.remove('is-swap');
+      void frame.offsetWidth;
+      frame.classList.add('is-swap');
       active = i;
       capFig.textContent = 'Plate 0' + (i + 1);
       capName.textContent = items[i].getAttribute('data-caption');

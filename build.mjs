@@ -1,13 +1,19 @@
-/* Oscar Font — portfolio site generator. Run `node build.mjs` (add --drafts to include the unfinished current-AI era pages).
+/* Oscar Font — portfolio site generator. Run `node build.mjs` (add --drafts to preview the unfinished current-AI era pages in _draft/).
    Optional generator: `node build.mjs` rewrites the static HTML pages in this folder.
    The emitted pages are plain HTML and work with this script deleted.
    Shared styling lives in css/style.css, behaviour in js/main.js (both hand-written). */
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, symlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const OUT = dirname(fileURLToPath(import.meta.url));
+const BASE = dirname(fileURLToPath(import.meta.url));
+/* With --drafts the whole site is written to _draft/ (not committed), so the published pages are never touched. */
+const OUT = process.argv.includes('--drafts') ? join(BASE, '_draft') : BASE;
+if (OUT !== BASE) {
+  mkdirSync(OUT, { recursive: true });
+  for (const d of ['css', 'js', 'assets']) if (!existsSync(join(OUT, d))) symlinkSync(join('..', d), join(OUT, d));
+}
 
 const LINKS = {
   call: 'https://calendly.com/offonoll/30min',
@@ -311,11 +317,6 @@ function header(root, current) {
   <div class="wipe" aria-hidden="true"></div>
 
   <header class="site-head">
-    <div class="folio wrap label">
-      <span>Oscar Font — Portfolio</span>
-      <span class="folio__mid">Product Design · Ed. 2026</span>
-      <span>Austin, TX <span data-clock></span></span>
-    </div>
     <div class="mast wrap">
       <a class="mast__brand" href="${home}" aria-label="Oscar Font — home">Oscar Font</a>
       <button class="mast__toggle" type="button" aria-expanded="false" aria-controls="menu"><span data-open>Menu</span><span data-close>Close</span></button>
@@ -802,7 +803,7 @@ ${toc.map(([id, t], i) => `            <li><a href="#${id}"><span class="num" ar
         </nav>
 
         <div class="article__body">
-${w.draft ? `        <p class="draft-note label" data-reveal="fade"><span class="draft-tag">Draft</span> The structure of this page is in place. The text below is placeholder and will be replaced.</p>
+${w.draft ? `        <p class="draft-note label" data-reveal="fade"><span class="draft-tag">Draft</span> ${w.draftNote || 'The structure of this page is in place. The text below is placeholder and will be replaced.'}</p>
 ` : ''}${body}
 
 ${w.impact ? impactBlock(w, chap) : ''}
@@ -1117,4 +1118,4 @@ emit('index.html', homePage());
 WORKS.forEach((w, i) => emit(`work/${w.slug}/index.html`, casePage(w, i)));
 emit('about/index.html', aboutPage());
 emit('contact/index.html', contactPage());
-emit('404.html', notFoundPage());
+if (OUT === BASE) emit('404.html', notFoundPage());

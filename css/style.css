@@ -44,7 +44,7 @@
 
   --pad: clamp(20px, 3.9vw, 56px);     /* page margin */
   --gap: clamp(12px, 1.7vw, 24px);     /* gutter of the 12-column grid */
-  --folio-h: 33px;
+  --folio-h: 0px;
   --mast-h: 56px;
 
   --ease: cubic-bezier(.19, .8, .22, 1);      /* settle */
@@ -533,8 +533,24 @@ em { font-style: italic; }
     position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain;
     opacity: 0; transform: scale(1.02);
   }
-  .work-stage__frame img.is-active { opacity: 1; transform: none; z-index: 2; transition: opacity .35s ease-out, transform .6s var(--ease); }
-  .work-stage__frame img.is-leaving { opacity: 0; z-index: 1; transition: opacity .3s ease-out; }
+  .work-stage__frame { overflow: hidden; }
+  .work-stage__frame img.is-active { opacity: 1; transform: none; z-index: 2; }
+  /* Swapping project: the same double curtain as the plates. An ink panel draws across
+     the frame, the image changes behind it, then the panel drops away. No cross-fade. */
+  .work-stage__frame::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; background: var(--ink);
+    transform: scaleY(0); transform-origin: 50% 100%; pointer-events: none;
+  }
+  .work-stage__frame.is-swap::after {
+    animation: curtain-x .21s cubic-bezier(.65, 0, .35, 1) both, curtain-y .25s cubic-bezier(.65, 0, .2, 1) .22s both;
+  }
+  .work-stage__frame.is-swap img.is-active { animation: stage-in 0s linear .21s both; }
+  .work-stage__frame.is-swap img.is-leaving { z-index: 1; transform: none; animation: stage-out 0s linear .21s both; }
+  @keyframes stage-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes stage-out { from { opacity: 1; } to { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .work-stage__frame.is-swap::after, .work-stage__frame.is-swap img { animation: none; }
+  }
   .work-stage__cap { margin-top: .7rem; }
   .work-stage__fig { color: var(--accent); }
 }
