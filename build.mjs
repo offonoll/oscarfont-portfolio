@@ -296,6 +296,37 @@ const PUB_AI_WORKS = [
       ] },
     ],
   },
+  {
+    era: 'ai',
+    slug: 'harness', name: 'Harness', category: 'Personal', title: 'My personal AI harness', year: '2026 – Now',
+    thumb: { file: 'plate-harness-fleet.jpg', w: 2400, h: 1500 }, thumbAlt: 'A command deck showing a coordinator agent linked to six specialists (sample data)',
+    blurb: 'A workspace I designed and built where one person and a team of AI agents work on the same pages. I set each agent up, see what it is doing, and decide what it may touch.',
+    meta: [['Role', 'Designer and builder'], ['Date', 'October 2026 – Present'], ['Type', 'Personal project'], ['Built with', 'AI coding agents, local and hosted models']],
+    contactLabel: 'Contact me',
+    note: 'Screens show sample data. Agent names and content are invented for this page.',
+    body: [
+      { h: 'What it is', p: [
+        'A harness is everything around an AI model that turns it into something you can work with: its instructions, its memory, the tools it may use, when it runs and when it must stop and ask.',
+        'Mine is a local web app. A coordinator takes each request and hands it to the right specialist. Every agent has its own pages, and each page is a canvas of blocks that the agent and I both edit.',
+        'I designed the product, the interaction model and the design system, and built it with an AI coding agent.',
+      ], figs: [{ file: 'plate-harness-fleet.jpg', w: 2400, h: 1500 }] },
+      { h: 'How it works', points: [
+        ['One kind of screen:', 'every page is a grid of blocks. An agent writes what a block says; I place it, size it and decide how it looks.'],
+        ['A coordinator and specialists:', 'I ask once. The coordinator routes the work, and I can see what is in flight and what is waiting on me.'],
+        ['Every layer is visible:', 'persona, model, memory, tools, skills, schedule and stop rules are settings I can read and change for each agent.'],
+        ['Private by default:', 'sensitive work runs on a model on my own machine. Online tools are off until I grant them to one agent.'],
+      ], figs: [{ file: 'plate-harness-harness.jpg', w: 2400, h: 1500 }] },
+      { h: 'How I use it', p: [
+        'It runs every day. Agents prepare briefs and reviews on a schedule, do research when I ask, and leave their results as pages I can rearrange.',
+        'The app is also built inside itself. The coding agent has its own page that lists the initiatives it is working on, the rules it follows and the checks every change must pass. I set the direction and review the result; it writes the code and the documentation.',
+      ], figs: [{ file: 'plate-harness-builder.jpg', w: 2400, h: 1500 }] },
+      { h: 'What it changed', points: [
+        ['I design in the real material:', 'ideas become working software I can use the same day, so I judge a design by using it.'],
+        ['Design decisions became rules:', 'the design system, the accessibility checks and the writing style are things the agents follow and tests enforce.'],
+        ['I learned what agents need from a designer:', 'clear limits, visible state and a way to ask before acting. That shapes how I design AI features at work.'],
+      ] },
+    ],
+  },
 ];
 
 const WORKS = [...PUB_AI_WORKS, ...AI_WORKS, ...PRE_WORKS];
