@@ -1274,3 +1274,6 @@ h4 { margin: 0; font-weight: 400; }
 .nf__links { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; margin-top: 2rem; }
 @media (prefers-reduced-motion: reduce) { .nf__scan { display: none; } .nf__reel.is-set { animation: none; } }
 @media print { .nf__scan, .nf__field { display: none; } }
+
+/* Experience table: a company shown by name when it has no logo file */
+.ledger__name { font-family: var(--display); font-size: 1.5rem; line-height: 1; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }

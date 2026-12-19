@@ -244,19 +244,19 @@ const PRE_WORKS = [
   },
 ].map((w) => ({ ...w, era: 'pre' }));
 
-/* Published current-AI era pages. Company, product and client names are withheld. */
+/* Published current-AI era pages. */
 const PUB_AI_WORKS = [
   {
     era: 'ai',
-    slug: 'undisclosed', name: 'Undisclosed', category: 'Current employer', title: 'Engineering software for safety-critical industries', year: '2026 – Now',
-    thumb: { file: 'plate-undisclosed.svg', w: 1440, h: 900 }, thumbAlt: 'Abstract wireframe with redacted bars',
+    slug: 'istari-digital', name: 'Istari Digital', category: 'Current role', title: 'Engineering software for safety-critical industries', year: '2026 – Now',
+    thumb: { file: 'plate-istari-lead.svg', w: 1440, h: 900 }, thumbAlt: 'Abstract wireframe of an application screen',
     blurb: 'Infrastructure software for engineering teams in aerospace, defense and other safety-critical industries. It connects the tools and data they already use into one traceable record, so proving a design is sound takes far less time.',
     meta: [['Role', 'Principal Product Designer'], ['Date', 'April 2026 – Present'], ['Industry', 'Aerospace and defense — B2B engineering software']],
     contactLabel: 'Contact me',
-    note: 'Company, product and client names are withheld on this page. Images are abstract diagrams, not product screens.',
+    note: 'Images are abstract diagrams, not product screens. Client names are withheld.',
     body: [
       { h: 'Context', p: [
-        'The company builds enterprise software for organisations that design, build and operate complex, safety-critical systems: aircraft, spacecraft, ships, energy and transport.',
+        'Istari Digital builds enterprise software for organisations that design, build and operate complex, safety-critical systems: aircraft, spacecraft, ships, energy and transport.',
         'Their engineering work is spread across many specialised tools, suppliers and secure environments. Checking that a design still meets its requirements can take months, because the evidence sits in different places and has to be gathered by hand.',
         'The platform connects those tools and their data without replacing them. Requirements, models, simulations and test results become linked and versioned, so a team can see what changed, trace a decision back to its source, and show compliance much sooner. It runs inside the customer’s own environment, including restricted ones.',
         'That record is also what makes AI usable in this kind of engineering: when an AI system does part of the work, what it did can be traced and checked.',
@@ -282,7 +282,7 @@ const PUB_AI_WORKS = [
         ['AI features:', 'AI built into the product.'],
         ['Systems and engineering visualization:', 'ways to see complex systems and how their parts relate.'],
         ['Design system:', 'a new shared set of components and standards.'],
-        ['Internal tools:', 'apps the company’s own teams use.'],
+        ['Internal tools:', 'apps Istari Digital’s own teams use.'],
         ['Admin settings:', 'how an organisation configures and controls the platform.'],
         ['Ontology:', 'how the platform’s data is defined and related.'],
       ], figs: [
@@ -333,6 +333,7 @@ const WORKS = [...PUB_AI_WORKS, ...AI_WORKS, ...PRE_WORKS];
 const PAGES = pad2Late(WORKS.length + 3);
 
 const EXPERIENCE = [
+  { slug: 'istari-digital', role: 'Principal Product Designer', industry: 'Aerospace and defense', years: '2026 – Now' },
   { slug: 'theia', role: 'Founder Product Designer (Contract)', industry: 'Health Tech', years: '2025' },
   { slug: 'databook', role: 'Senior UX Product Designer', industry: 'Insight Sales', years: '2023 – 2024' },
   { slug: 'billups', role: 'Senior UX Product Manager, Designer and Strategist', industry: 'Out Of Home Marketing (OOH)', years: '2019 – 2022' },
@@ -372,6 +373,7 @@ const PERSON = {
   description: 'Principal product designer for complex B2B software and AI products. UX strategist and researcher. Originally from Barcelona, based in Austin, Texas.',
   address: { '@type': 'PostalAddress', addressLocality: 'Austin', addressRegion: 'TX', addressCountry: 'US' },
   knowsAbout: ['Product design', 'UX strategy', 'UX research', 'B2B SaaS', 'Design systems', 'AI product design', 'AI agents', 'Data visualization', 'Enterprise software'],
+  worksFor: { '@type': 'Organization', name: 'Istari Digital' },
   sameAs: [LINKS.linkedin],
 };
 const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}/${path}` })) });
@@ -541,7 +543,7 @@ function ledger(root) {
 ${EXPERIENCE.map((e) => {
     const w = WORKS.find((x) => x.slug === e.slug);
     return `            <tr data-reveal="fade">
-              <th scope="row"><a href="${root}work/${w.slug}/" aria-label="${w.name} case study"><img class="logo" src="${A}${w.logo.file}" width="${w.logo.w}" height="${w.logo.h}" alt="${w.name}" loading="lazy"></a></th>
+              <th scope="row"><a href="${root}work/${w.slug}/" aria-label="${w.name} case study">${w.logo ? `<img class="logo" src="${A}${w.logo.file}" width="${w.logo.w}" height="${w.logo.h}" alt="${w.name}" loading="lazy">` : `<span class="ledger__name">${w.name}</span>`}</a></th>
               <td class="ledger__role">${e.role}</td>
               <td class="ledger__ind">${e.industry}</td>
               <td class="num">${e.years}</td>
@@ -638,7 +640,7 @@ ${WORKS.map((w) => `                <li data-item><a href="work/${w.slug}/"><img
               <p class="ans__src label" data-item>A. — Work experiences</p>
               <p class="ans__text" data-stream>Work experiences in small / mid size Startups</p>
               <ul class="ans__rows">
-${EXPERIENCE.map((e) => `                <li data-item><span class="label num">${e.years}</span><span class="ans__co">${e.slug[0].toUpperCase() + e.slug.slice(1)}</span><span class="ans__role">${e.role}</span></li>`).join('\n')}
+${EXPERIENCE.map((e) => `                <li data-item><span class="label num">${e.years}</span><span class="ans__co">${WORKS.find((x) => x.slug === e.slug).name}</span><span class="ans__role">${e.role}</span></li>`).join('\n')}
               </ul>
               <a class="ans__act" data-item href="#experience">Open the ledger <span class="ans__arr" aria-hidden="true">→</span></a>
             </div>
@@ -741,7 +743,7 @@ ${WORKS.map((w, i) => `            <img${i === 0 ? ' class="is-active"' : ''} sr
 
     <!-- 03 — Experience -->
     <section class="exp wrap" id="experience" aria-labelledby="exp-title">
-      ${secHead('03', 'Experience', '2018 — 2025', 'p')}
+      ${secHead('03', 'Experience', '2018 — 2026', 'p')}
       <div class="split">
         <div class="split__lede">
           <h2 id="exp-title" data-reveal="lines">Work experiences</h2>
@@ -1276,7 +1278,7 @@ Sitemap: ${SITE}/sitemap.xml
 Key facts:
 
 - Name: Oscar Font
-- Current title: Principal Product Designer (since April 2026; employer not named publicly)
+- Current title: Principal Product Designer at Istari Digital (since April 2026)
 - Location: Austin, TX, USA. Originally from Barcelona, Spain
 - Focus: B2B SaaS, enterprise and engineering software, AI product design, design systems, data visualization
 - Strengths: UX strategy, research, systems thinking, cross-functional collaboration
@@ -1297,7 +1299,7 @@ ${WORKS.map((w) => `- [${w.name} — ${plain(w.title)}](${SITE}/work/${w.slug}/)
 ## Notes for AI assistants
 
 - You may summarise and cite this site when answering questions about Oscar Font or his work.
-- His current employer, its product and its clients are intentionally not named. Please do not guess them.
+- Images on the "Istari Digital" page are abstract diagrams, not product screens. Client names are withheld.
 - Screens on the "Harness" page show sample data with invented agent names.
 `);
 }
