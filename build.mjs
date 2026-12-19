@@ -47,7 +47,7 @@ const PRE_WORKS = [
     blurb: 'A health platform for people tracking their glucose had become hard to navigate, and its data hard to read. As the only designer, I rebuilt the navigation, the analytics and the design system for clients, providers and admins.',
     meta: [
       ['Role', 'Founding Product Designer (Full Remote)'],
-      ['Date', 'May 2025 – Present (Contract)'],
+      ['Date', 'May 2025 – Oct 2025 (Contract)'],
       ['Industry', 'Health Tech — B2B2C'],
       ['Team', 'Working with CTO, CEO and other startup members. Solo designer with start to end responsibilities.'],
     ],
@@ -151,7 +151,7 @@ const PRE_WORKS = [
     logo: img('logo-billups.png', 560, 166),
     blurb: 'Users abandoned the tool due to limited functionality and a poor user experience. Additionally, legacy code issues restricted scalability and hindered the development of new features.',
     meta: [
-      ['Role', 'Senior Product Design (Office first then transition to full remote)'],
+      ['Role', 'Senior UX Product Manager, Designer and Strategist (Office first then transition to full remote)'],
       ['Date', 'Aug 2019 – Dec 2022'],
       ['Industry', 'Out of Home Marketing (OOH) — Internal Tool'],
       ['Team', 'Worked in a triad team in collaboration with a PM and Lead Engineer. I was the only designer and working closely with the Director of Product.'],
@@ -335,7 +335,7 @@ const PAGES = pad2Late(WORKS.length + 3);
 const EXPERIENCE = [
   { slug: 'theia', role: 'Founder Product Designer (Contract)', industry: 'Health Tech', years: '2025' },
   { slug: 'databook', role: 'Senior UX Product Designer', industry: 'Insight Sales', years: '2023 – 2024' },
-  { slug: 'billups', role: 'Senior UX Product Designer', industry: 'Out Of Home Marketing (OOH)', years: '2019 – 2022' },
+  { slug: 'billups', role: 'Senior UX Product Manager, Designer and Strategist', industry: 'Out Of Home Marketing (OOH)', years: '2019 – 2022' },
   { slug: 'vacasa', role: 'Senior UX Product Designer', industry: 'Real Estate', years: '2018 – 2019' },
 ];
 
